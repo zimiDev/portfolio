@@ -1,4 +1,3 @@
-
 # Personal Portfolio
 
 A personal website presenting Azimjon Yusupov’s profile and developer journey.
@@ -13,5 +12,6 @@ Clone the repository and open `index.html` in a browser.
 
 ## Links
 
-- [Website](https://www.zimi.uz)
+- [Website](https://zimi.uz/)
 - [GitHub profile](https://github.com/zimiDev)
+
