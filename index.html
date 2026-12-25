@@ -32,11 +32,31 @@
 
 /* Profile links */
 .hero-social{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:22px}.hero-social a{display:inline-flex;gap:7px;align-items:center;color:#d5c4f2;font-weight:600;font-size:12px;border-bottom:1px solid #6f3ca5;padding:4px 0;transition:color .2s}.hero-social a:hover{color:var(--cyan);border-color:var(--cyan)}.hero-social a img{width:16px;height:16px;object-fit:contain}.profiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;padding:5px 23px 23px}.profile-card{position:relative;display:flex;align-items:center;gap:15px;padding:17px 15px;border-radius:9px;border:1px solid #483065;background:radial-gradient(ellipse at 10% 0%,#4b23766b,transparent 60%),#0c0b17;min-width:0;transition:transform .2s,border-color .2s,box-shadow .2s}.profile-card:hover{transform:translateY(-3px);border-color:#c065ff;box-shadow:0 0 22px #8636e848}.profile-card:nth-child(2){background:radial-gradient(ellipse at 10% 0%,#153d718c,transparent 60%),#0c0b17}.profile-card:nth-child(3){background:radial-gradient(ellipse at 10% 0%,#81501955,transparent 60%),#0c0b17}.profile-logo{width:50px;height:50px;flex:none;background:#201630;border:1px solid #49325c;border-radius:11px;padding:11px;display:grid;place-items:center}.profile-logo img{width:100%;height:100%;object-fit:contain}.profile-copy{min-width:0;flex:1}.profile-copy strong{display:block;font-size:16px;line-height:1.3}.profile-copy small{display:block;color:#c0afd9;font-size:12px;overflow-wrap:anywhere}.profile-arrow{color:#b75bff;font-size:21px;flex:none}.profile-card:hover .profile-arrow{color:var(--cyan)}@media(max-width:800px){.profiles{grid-template-columns:1fr;gap:9px;padding:5px 15px 15px}.profile-card{padding:13px}.profile-logo{width:44px;height:44px;padding:10px}.hero-social{gap:14px;margin-top:15px}}
+/* Developer dashboard */
+.stats-heading{gap:12px;flex-wrap:wrap}.stats-refresh{display:inline-flex;gap:8px;align-items:center;justify-content:center;background:#1d122b;color:#e3cdff;border:1px solid #7044ab;padding:9px 13px;border-radius:8px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}.stats-refresh:hover{background:#39204f}.stats-refresh:disabled{opacity:.55;cursor:wait}.stats-refresh:focus-visible,.stats-identity:focus-visible,.stats-foot a:focus-visible{outline:2px solid #c5a2ff;outline-offset:4px}
+.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.stats-card{min-width:0;border:1px solid #343044;border-radius:14px;background:linear-gradient(145deg,#171321,#0b0d16 78%);padding:20px;display:flex;flex-direction:column;gap:18px;overflow:hidden;position:relative}.github-card{border-color:#4b3a65}.leet-card{border-color:#66502c;background:linear-gradient(145deg,#211a20,#0b0d16 70%)}.career-card{grid-column:1/-1;border-color:#304461;background:linear-gradient(125deg,#152039,#0b0d16 64%)}
+.stats-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.stats-identity{display:flex;align-items:center;gap:11px;min-width:0;color:#fff;text-decoration:none}.stats-identity .profile-logo{flex:none;border-radius:10px;background:#080a12;border:1px solid #3b344b;width:43px;height:43px}.stats-identity h3{margin:0;font-size:17px;line-height:1.3;font-weight:800}.stats-identity small{display:block;font-size:12px;color:#b6afc5;margin-top:3px}.stats-state{font-size:11px;font-weight:600;line-height:1.4;color:#d7cbbb;white-space:nowrap;display:flex;align-items:center;gap:6px}.stats-state::before{content:'';width:7px;height:7px;border-radius:50%;background:#c0a26c;flex:none}.stats-state[data-state=live]{color:#9ee8b7}.stats-state[data-state=live]::before{background:#77e8a1;box-shadow:0 0 8px #77e8a1}.stats-state[data-state=loading]::before{background:#b984ff}.stats-state[data-state=error]{color:#ffc799}
+.gh-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex:1}.gh-metrics>div{background:#ffffff06;border:1px solid #ffffff10;border-radius:10px;padding:13px 14px}.gh-metrics strong,.career-numbers strong{display:block;color:#f2e3ff;font-size:29px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}.gh-metrics span,.career-numbers small{display:block;font-size:12px;color:#b8b2c6;margin-top:5px}.stats-foot{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid #ffffff12;padding-top:11px;font-size:11px;color:#ada6ba;margin-top:auto}.stats-foot a{color:#c5a2ff;text-decoration:none;font-weight:700}.stats-foot a:hover{text-decoration:underline}
+.leet-details{flex:1;display:grid;grid-template-columns:144px minmax(0,1fr);align-items:center;gap:22px}.solved-ring{width:144px;height:144px;display:grid;place-items:center;border-radius:50%;background:conic-gradient(#38d3b1 0 var(--easy),#f1b84c var(--easy) var(--medium),#f47791 var(--medium) 100%);padding:9px}.solved-ring>div{display:grid;place-content:center;text-align:center;border-radius:50%;background:#10101a;width:100%;height:100%;gap:4px}.solved-ring strong{font-size:34px;color:#fff;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}.solved-ring span{font-size:11px;color:#bcb4c7}.difficulty-list{display:grid;gap:12px}.difficulty{--tone:#38d3b1}.difficulty.medium{--tone:#f1b84c}.difficulty.hard{--tone:#f47791}.difficulty>div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--tone);margin-bottom:5px}.difficulty strong{font-size:13px;font-variant-numeric:tabular-nums}.difficulty-track{height:5px;background:#ffffff11;border-radius:5px;overflow:hidden}.difficulty-track i{display:block;height:100%;background:var(--tone);border-radius:5px;transition:width .3s}
+.career-main{display:grid;grid-template-columns:1.05fr 1fr 1.15fr;gap:20px}.career-main>div{min-width:0}.career-main>div+div{border-left:1px solid #ffffff14;padding-left:20px}.career-main h4{font-size:13px;margin:0 0 9px;color:#c3d8ff}.career-bio h4{font-size:18px;color:white;margin-bottom:5px}.career-bio p{font-weight:700;color:#f0f0ff;font-size:13px;margin:0 0 6px}.career-bio>span{display:block;font-size:12px;color:#b6bfd4;margin-top:4px}.career-numbers{display:flex;gap:24px;margin-top:16px}.career-numbers strong{font-size:23px;color:#b9d8ff}.career-education strong,.career-certs strong{display:block;font-size:13px;line-height:1.45;color:#edefff}.career-education p{font-size:12px;line-height:1.5;color:#b6bfd4;margin:6px 0}.career-education small,.career-certs small{font-size:11px;color:#aeb6cb;display:block;margin-top:4px}.career-certs>div+div{margin-top:12px}.stats-disclaimer{font-size:11px;line-height:1.6;color:#a9a2b4;margin:13px 0 0}
+@media(max-width:760px){.stats-grid{grid-template-columns:1fr}.career-card{grid-column:auto}.career-main{grid-template-columns:1fr 1fr}.career-main>div+div{border-left:none;padding-left:0}.career-bio{grid-column:1/-1;border-bottom:1px solid #ffffff14;padding-bottom:14px}}@media(max-width:440px){.stats-card{padding:15px;gap:14px}.leet-details{grid-template-columns:108px minmax(0,1fr);gap:15px}.solved-ring{width:108px;height:108px;padding:7px}.solved-ring strong{font-size:26px}.career-main{grid-template-columns:1fr;gap:15px}.career-main>div+div{border-top:1px solid #ffffff14;padding-top:13px}.career-bio{border-bottom:0;padding-bottom:0}.gh-metrics>div{padding:11px}.gh-metrics strong{font-size:25px}}
+
+/* Keep the full original 1672 × 941 illustration visible at every viewport. */
+.hero{min-height:clamp(620px,56.28vw,850px);background:#090812}
+.hero-art{object-fit:contain;object-position:right center;mask-image:none}
+.hero:before{background:linear-gradient(90deg,#090812f5 0%,#090812d6 18%,#09081270 36%,#09081200 61%),linear-gradient(0deg,#090812 0%,transparent 5%)}
+@media(max-width:760px){
+  .hero{min-height:0;display:flex;flex-direction:column}
+  .hero-inner{padding-bottom:18px}
+  .hero-art{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:1672/941;object-fit:contain;object-position:center;mask-image:none;margin:0;z-index:0}
+  .hero:before{background:none}
+  .hero-star{display:none}
+}
 </style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav-shell"><div class="wrap nav"><a class="brand" href="#top" aria-label="ZIMI home">ZI<i>MI.</i></a><nav class="nav-links" id="nav-links" aria-label="Main navigation"><a href="#top" aria-current="location">Home</a><a href="#projects">Projects</a><a href="#profiles">Profiles</a><a href="#stack">Skills</a><a href="#about">About</a><a href="#connect">Contact</a></nav><a class="nav-contact" href="https://github.com/zimiDev">GitHub <span aria-hidden="true">↗</span></a><button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links" aria-expanded="false">☰</button></div></header>
+<header class="nav-shell"><div class="wrap nav"><a class="brand" href="#top" aria-label="ZIMI home">ZI<i>MI.</i></a><nav class="nav-links" id="nav-links" aria-label="Main navigation"><a href="#top" aria-current="location">Home</a><a href="#projects">Projects</a><a href="#profiles">Stats</a><a href="#stack">Skills</a><a href="#about">About</a><a href="#connect">Contact</a></nav><a class="nav-contact" href="https://github.com/zimiDev">GitHub <span aria-hidden="true">↗</span></a><button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links" aria-expanded="false">☰</button></div></header>
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
 <div class="wrap hero-inner"><div class="hero-content"><p class="eyebrow">Hey, I'm</p><br><h1 id="hero-title">ZI<span>MI.</span></h1><div class="hero-underline" aria-hidden="true"></div><p class="hero-role">SOFTWARE <span style="color:var(--violet)">&amp;</span> AI ENGINEER</p><p class="hero-name">Azimjon Yusupov · Zimidev</p><p class="hero-desc">Turning curiosity into code. Building intelligent systems, computer vision experiments and backend software.</p><div class="hero-actions"><a class="button primary" href="#projects">Explore projects <span aria-hidden="true">↘</span></a><a class="button" href="#connect">Let's connect <span aria-hidden="true">↗</span></a></div><nav class="hero-social" aria-label="Developer profiles"><a href="https://github.com/zimiDev"><img src="https://cdn.simpleicons.org/github/ffffff" alt="">GitHub ↗</a><a href="https://linkedin.com/in/zimidev"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="">LinkedIn ↗</a><a href="https://leetcode.com/u/zimidev/"><img src="https://cdn.simpleicons.org/leetcode/FFA116" alt="">LeetCode ↗</a></nav></div></div>
@@ -52,11 +72,33 @@
 <article class="project" data-category="software"><div class="project-art art-tile art-graph" role="img" aria-label="Concept art of a digital maze and graph traversal"></div><div class="project-body"><h3>BFS &amp; DFS Lab</h3><p>Explore graph traversal with an interactive maze, playback and exercises.</p><div class="project-links"><a href="https://zimidev.github.io/bfs_and_dfs_visualization/">Live demo ↗</a><a href="https://github.com/zimiDev/bfs_and_dfs_visualization">Code ↗</a></div></div></article>
 <article class="project" data-category="software"><div class="project-art art-tile art-bot" role="img" aria-label="Concept art of a robot assistant with conversation and scheduling symbols"></div><div class="project-body"><h3>Navbatchi Bot</h3><p>Telegram automation for rotating duty schedules and reminders.</p><div class="project-links"><a href="https://github.com/zimiDev/navbatchi-bot-">Repository ↗</a></div></div></article>
 </div></section>
-<section class="panel" id="profiles" aria-labelledby="profiles-title"><div class="section-head"><h2 class="section-title" id="profiles-title">FIND ME <span>ONLINE.</span><i class="inkline" aria-hidden="true"></i></h2></div><div class="profiles">
-<a class="profile-card" href="https://github.com/zimiDev"><span class="profile-logo"><img src="https://cdn.simpleicons.org/github/ffffff" alt="" loading="lazy"></span><span class="profile-copy"><strong>GitHub</strong><small>@zimiDev · Projects &amp; code</small></span><span class="profile-arrow" aria-hidden="true">↗</span></a>
-<a class="profile-card" href="https://linkedin.com/in/zimidev"><span class="profile-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="" loading="lazy"></span><span class="profile-copy"><strong>LinkedIn</strong><small>Azimjon Yusupov · Professional profile</small></span><span class="profile-arrow" aria-hidden="true">↗</span></a>
-<a class="profile-card" href="https://leetcode.com/u/zimidev/"><span class="profile-logo"><img src="https://cdn.simpleicons.org/leetcode/FFA116" alt="" loading="lazy"></span><span class="profile-copy"><strong>LeetCode</strong><small>@zimidev · Algorithm practice</small></span><span class="profile-arrow" aria-hidden="true">↗</span></a>
-</div></section>
+<section class="panel stats-panel" id="profiles" aria-labelledby="profiles-title">
+  <div class="section-head stats-heading"><h2 class="section-title" id="profiles-title">DEVELOPER <span>STATS.</span><i class="inkline" aria-hidden="true"></i></h2><button class="stats-refresh" type="button" id="stats-refresh" aria-label="Refresh GitHub and LeetCode statistics">↻ <span>Refresh stats</span></button></div>
+  <div class="stats-grid">
+    <article class="stats-card github-card">
+      <div class="stats-card-head"><a class="stats-identity" href="https://github.com/zimiDev"><span class="profile-logo"><img src="https://cdn.simpleicons.org/github/ffffff" alt="" loading="lazy"></span><span><h3>GitHub ↗</h3><small>@zimiDev</small></span></a><span class="stats-state" id="gh-state" data-state="saved" role="status">Snapshot</span></div>
+      <div class="gh-metrics"><div><strong id="gh-repos">16</strong><span>Public repos</span></div><div><strong id="gh-stars">27</strong><span>Stars received</span></div><div><strong id="gh-followers">2</strong><span>Followers</span></div><div><strong id="gh-forks">0</strong><span>Repository forks</span></div></div>
+      <div class="stats-foot"><span id="gh-time">Checked 24 Dec 2026</span><a href="https://github.com/zimiDev?tab=repositories">All repos ↗</a></div>
+    </article>
+    <article class="stats-card leet-card">
+      <div class="stats-card-head"><a class="stats-identity" href="https://leetcode.com/u/zimidev/"><span class="profile-logo"><img src="https://cdn.simpleicons.org/leetcode/FFA116" alt="" loading="lazy"></span><span><h3>LeetCode ↗</h3><small>@zimidev</small></span></a><span class="stats-state" id="lc-state" data-state="saved" role="status">Snapshot</span></div>
+      <div class="leet-details"><div class="solved-ring" id="lc-ring" style="--easy:70.87%;--medium:93.20%"><div><strong id="lc-total">103</strong><span>Solved</span></div></div><div class="difficulty-list">
+        <div class="difficulty easy"><div><span>Easy</span><strong id="lc-easy">73</strong></div><div class="difficulty-track"><i id="lc-easy-bar" style="width:70.87%"></i></div></div>
+        <div class="difficulty medium"><div><span>Medium</span><strong id="lc-medium">23</strong></div><div class="difficulty-track"><i id="lc-medium-bar" style="width:22.33%"></i></div></div>
+        <div class="difficulty hard"><div><span>Hard</span><strong id="lc-hard">7</strong></div><div class="difficulty-track"><i id="lc-hard-bar" style="width:6.80%"></i></div></div>
+      </div></div>
+      <div class="stats-foot"><span id="lc-time">Checked 24 Dec 2026</span><a href="https://leetcode.com/u/zimidev/">Solutions profile ↗</a></div>
+    </article>
+    <article class="stats-card career-card">
+      <div class="stats-card-head"><a class="stats-identity" href="https://linkedin.com/in/zimidev"><span class="profile-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="" loading="lazy"></span><span><h3>LinkedIn ↗</h3><small>Professional profile</small></span></a><span class="stats-state" data-state="saved">Profile snapshot</span></div>
+      <div class="career-main"><div class="career-bio"><h4>Azimjon Yusupov</h4><p>Software &amp; AI Engineer</p><span>AI Agents · Python · FastAPI</span><span>Tashkent, Uzbekistan</span><div class="career-numbers"><div><strong>500+</strong><small>Connections</small></div><div><strong>748</strong><small>Followers</small></div></div></div>
+      <div class="career-education"><h4>Education</h4><strong>PDP | Personal Development Program</strong><p>Bachelor of Engineering, Information Technology</p><small>2025 — Present</small></div>
+      <div class="career-certs"><h4>Certifications</h4><div><strong>Express Algoritm</strong><small>42.uz · Jun 2026</small></div><div><strong>Introduction to Responsible AI</strong><small>Google Cloud · Feb 2026</small></div></div></div>
+      <div class="stats-foot"><span>Profile reviewed 24 Dec 2026</span><a href="https://linkedin.com/in/zimidev">Full profile ↗</a></div>
+    </article>
+  </div>
+  <p class="stats-disclaimer">GitHub and LeetCode refresh every 5 minutes while this page is open. LeetCode data via Alfa LeetCode API. LinkedIn is a dated profile snapshot.</p>
+</section>
 <section class="panel" id="stack" aria-labelledby="skills-title"><div class="section-head"><h2 class="section-title" id="skills-title">TOOLS <span>&amp;</span> SKILLS.<i class="inkline" aria-hidden="true"></i></h2></div><div class="skills">
 <div class="skill"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt=""></span>Python</div>
 <div class="skill"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" alt=""></span>FastAPI</div>
@@ -82,6 +124,71 @@ const buttons=[...document.querySelectorAll('.filter')],projects=[...document.qu
 for(const b of buttons)b.addEventListener('click',()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));projects.forEach(p=>p.hidden=b.dataset.filter!=='all'&&p.dataset.category!==b.dataset.filter);document.querySelector('.projects').classList.toggle('is-filtered',b.dataset.filter!=='all')});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('open')){closeMenu();menu.focus()}});
 const links=[...nav.querySelectorAll('a')],zones=[document.querySelector('.hero'),...['projects','profiles','stack','about','connect'].map(x=>document.getElementById(x))];function updateNav(){let current=0;for(let i=1;i<zones.length;i++)if(zones[i].getBoundingClientRect().top<=Math.min(innerHeight*.42,260))current=i;links.forEach((a,i)=>i===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))}let navFrame=0;addEventListener('scroll',()=>{if(!navFrame)navFrame=requestAnimationFrame(()=>{updateNav();navFrame=0})},{passive:true});updateNav();
+(() => {
+  const el = id => document.getElementById(id);
+  const numeric = n => Number.isSafeInteger(n) && n >= 0;
+  const put = (id, n) => { el(id).textContent = n.toLocaleString('en-US'); };
+  const saved = {gh:'24 Dec 2026',lc:'24 Dec 2026'};
+  const refresh = el('stats-refresh');
+  let busy = false, lastAttempt = 0;
+  const state = (key, status, tag) => {
+    el(key+'-state').dataset.state = status;
+    el(key+'-state').textContent = tag;
+    el(key+'-time').textContent = 'Checked '+saved[key];
+  };
+  const now = () => new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Tashkent'}).format(new Date())+' UZT';
+  async function json(url) {
+    const controller = new AbortController();
+    const timer = setTimeout(()=>controller.abort(),12000);
+    try {
+      const r = await fetch(url,{signal:controller.signal,credentials:'omit',cache:'no-store'});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      return await r.json();
+    } finally {clearTimeout(timer);}
+  }
+  async function github(){
+    const base='https://api.github.com/users/zimiDev';
+    const user=await json(base);
+    if(!numeric(user.public_repos)||!numeric(user.followers))throw new Error('Invalid GitHub response');
+    let repos=[];
+    for(let page=1;page<=Math.max(1,Math.ceil(user.public_repos/100));page++){
+      const batch=await json(base+'/repos?per_page=100&type=owner&page='+page);
+      if(!Array.isArray(batch)||batch.some(r=>!numeric(r.stargazers_count)||!numeric(r.forks_count)))throw new Error('Invalid repo response');
+      repos.push(...batch);
+      if(batch.length<100)break;
+    }
+    put('gh-repos',user.public_repos);put('gh-followers',user.followers);
+    put('gh-stars',repos.reduce((sum,r)=>sum+r.stargazers_count,0));
+    put('gh-forks',repos.reduce((sum,r)=>sum+r.forks_count,0));
+  }
+  async function leetcode(){
+    const data=await json('https://alfa-leetcode-api.onrender.com/zimidev/solved');
+    const nums=[data.solvedProblem,data.easySolved,data.mediumSolved,data.hardSolved];
+    if(nums.some(n=>!numeric(n))||nums[0]!==nums[1]+nums[2]+nums[3])throw new Error('Invalid LeetCode response');
+    const [total,e,m,h]=nums;
+    const pct=n=>total?100*n/total:0;
+    put('lc-total',total);
+    for(const [id,n] of [['easy',e],['medium',m],['hard',h]]){
+      put('lc-'+id,n);el('lc-'+id+'-bar').style.width=pct(n)+'%';
+    }
+    el('lc-ring').style.background=total?'':'#ffffff11';el('lc-ring').style.setProperty('--easy',pct(e)+'%');el('lc-ring').style.setProperty('--medium',pct(e+m)+'%');
+  }
+  async function update(key,fn){
+    state(key,'loading','Updating…');
+    try {await fn();saved[key]=now();state(key,'live','Live fetched');}
+    catch {state(key,'error','Saved · API unavailable');}
+  }
+  async function load(){
+    if(busy||Date.now()-lastAttempt<30000)return;
+    busy=true;lastAttempt=Date.now();refresh.disabled=true;
+    try {await Promise.all([update('gh',github),update('lc',leetcode)]);}
+    finally{busy=false;setTimeout(()=>{refresh.disabled=false;},Math.max(0,30000-(Date.now()-lastAttempt)));}
+  }
+  refresh.addEventListener('click',load);
+  setInterval(()=>{if(!document.hidden)load();},300000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastAttempt>=300000)load();});
+  load();
+})();
 </script>
 </body>
 </html>
