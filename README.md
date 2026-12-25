@@ -13,7 +13,7 @@ Turning curiosity into code: intelligent systems, computer vision experiments an
 ![Built with](https://img.shields.io/badge/built%20with-HTML%20%7C%20CSS%20%7C%20JS-0d1117)
 [![LeetCode stats](https://img.shields.io/badge/LeetCode-auto--synced-00c97a)](./.github/workflows)
 
-[Live site](https://zimi.uz/) · [Featured projects](#-featured-projects) · [Run locally](#-run-locally) · [Contact](#-contact)
+[Live site](https://zimi.uz/) · [CV](https://zimi.uz/cv/Azimjon_Yusupov_ML_AI_Engineer_CV.pdf) · [Featured projects](#-featured-projects) · [Run locally](#-run-locally) · [Contact](#-contact)
 
 </div>
 
@@ -40,10 +40,10 @@ This repository is the source of **[zimi.uz](https://zimi.uz/)**, my personal we
 
 | Project | Description | Links |
 |---------|-------------|-------|
-| **CrowdMind** | Multi-agent social simulation: upload a document and AI agents predict how people will react | [Code](https://github.com/zimiDev/crowdmind) |
 | **YOLO Webcam** | Real-time object detection in the browser with Fast and Full modes | [Demo](https://zimidev.github.io/yolo-webcam/) · [Code](https://github.com/zimiDev/yolo-webcam) |
-| **UZEX AI** | LLM-powered commodity analytics with validated SQL and evidence-backed results | [Code](https://github.com/zimiDev/uzex-ai) |
+| **CrowdMind** | Multi-agent simulation based on MiroFish/OASIS for exploring hypothetical reactions | [Walkthrough](https://github.com/zimiDev/crowdmind#-screenshots) · [Code](https://github.com/zimiDev/crowdmind) |
 | **BFS & DFS Lab** | Interactive graph traversal maze with playback and exercises | [Demo](https://zimidev.github.io/bfs_and_dfs_visualization/) · [Code](https://github.com/zimiDev/bfs_and_dfs_visualization) |
+| **UZEX AI** | Team text-to-SQL assistant; three merged PRs, offline API testing and deployment documentation | [Case study](https://zimi.uz/projects/uzex-ai.html) · [Code](https://github.com/zimiDev/uzex-ai) |
 
 ## 🛠 Tech & skills
 
