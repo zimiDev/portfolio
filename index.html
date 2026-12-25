@@ -124,6 +124,25 @@
   .stats-state{white-space:normal;text-align:right}
   .career-main{grid-template-columns:1fr}
 }
+
+@media(max-width:760px){
+  .hero-content .eyebrow{display:block}
+  .hero-content h1{display:inline-block;margin-top:6px}
+  .hero-inner{padding-top:21px}
+  .feature-visual{grid-template-columns:1fr;min-height:0}
+  .feature-visual .art-tile{aspect-ratio:16/9;height:auto;min-height:0}
+  .feature-stats{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:12px}
+  .feature-stats small{font-size:11px}
+  .feature-stats .device-note{font-size:11px}
+  .sample-link{align-self:center}
+}
+@media(max-width:480px){
+  .projects,.projects.is-filtered{grid-template-columns:1fr}
+  .project-art.art-tile{aspect-ratio:16/9}
+  .project-body{padding:15px}
+  .project h3{font-size:19px}
+  .project p{font-size:13px}
+}
 </style>
 </head>
 <body id="top">
@@ -146,12 +165,12 @@
     </article>
     <article class="stats-card leet-card">
       <div class="stats-card-head"><a class="stats-identity" href="https://leetcode.com/u/zimidev/"><span class="profile-logo"><img src="https://cdn.simpleicons.org/leetcode/FFA116" alt="" loading="lazy"></span><span><h3>LeetCode ↗</h3><small>@zimidev</small></span></a><span class="stats-state" id="lc-state" data-state="saved" role="status">Snapshot</span></div>
-      <div class="leet-details"><div class="solved-ring" id="lc-ring" style="--easy:70.87%;--medium:93.20%"><div><strong id="lc-total">103</strong><span id="lc-denominator">of 4,152</span></div></div><div class="difficulty-list">
+      <div class="leet-details"><div class="solved-ring" id="lc-ring" style="--easy:70.87%;--medium:93.20%"><div><strong id="lc-total">103</strong><span>Solved mix</span></div></div><div class="difficulty-list">
         <div class="difficulty easy"><div><span>Easy</span><strong id="lc-easy">73 / 982</strong></div><div class="difficulty-track"><i id="lc-easy-bar" style="width:7.43%"></i></div></div>
         <div class="difficulty medium"><div><span>Medium</span><strong id="lc-medium">23 / 2,166</strong></div><div class="difficulty-track"><i id="lc-medium-bar" style="width:1.06%"></i></div></div>
         <div class="difficulty hard"><div><span>Hard</span><strong id="lc-hard">7 / 1,004</strong></div><div class="difficulty-track"><i id="lc-hard-bar" style="width:0.70%"></i></div></div>
       </div></div>
-      <div class="lc-meta"><span id="lc-ranking">Global rank #1,710,069</span><span id="lc-source">Profile snapshot</span></div><div class="stats-foot"><span id="lc-time">Checked 24 Dec 2026</span><a href="https://leetcode.com/u/zimidev/">Solutions profile ↗</a></div>
+      <div class="lc-meta"><span id="lc-denominator">4,152 available</span><span id="lc-ranking">Global rank #1,710,069</span><span id="lc-source">Profile snapshot</span></div><div class="stats-foot"><span id="lc-time">Checked 24 Dec 2026</span><a href="https://leetcode.com/u/zimidev/">Solutions profile ↗</a></div>
     </article>
     <article class="stats-card career-card">
       <div class="stats-card-head"><a class="stats-identity" href="https://linkedin.com/in/zimidev"><span class="profile-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="" loading="lazy"></span><span><h3>LinkedIn ↗</h3><small>Professional profile</small></span></a><span class="stats-state" data-state="saved">Profile snapshot</span></div>
@@ -260,7 +279,7 @@ const links=[...nav.querySelectorAll('a')],zones=[document.querySelector('.hero'
     }
     const [total,e,m,h]=result.nums;
     const pct=n=>total?100*n/total:0;
-    put('lc-total',total);el('lc-denominator').textContent=result.totals?'of '+result.totals[0].toLocaleString('en-US'):'Solved';
+    put('lc-total',total);el('lc-denominator').textContent=result.totals?result.totals[0].toLocaleString('en-US')+' available':'';
     el('lc-ranking').textContent=result.ranking?'Global rank #'+result.ranking.toLocaleString('en-US'):'Solved by difficulty';
     for(const [i,id,n] of [[1,'easy',e],[2,'medium',m],[3,'hard',h]]){
       el('lc-'+id).textContent=n.toLocaleString('en-US')+(result.totals?' / '+result.totals[i].toLocaleString('en-US'):'');
@@ -277,10 +296,10 @@ const links=[...nav.querySelectorAll('a')],zones=[document.querySelector('.hero'
     catch {state(key,'error','Saved · API unavailable');}
   }
   async function load(){
-    if(busy||Date.now()-lastAttempt<30000)return;
+    if(busy||Date.now()-lastAttempt<10000)return;
     busy=true;lastAttempt=Date.now();refresh.disabled=true;
     try {await Promise.all([update('gh',github),update('lc',leetcode)]);}
-    finally{busy=false;setTimeout(()=>{refresh.disabled=false;},Math.max(0,30000-(Date.now()-lastAttempt)));}
+    finally{busy=false;setTimeout(()=>{refresh.disabled=false;},Math.max(0,10000-(Date.now()-lastAttempt)));}
   }
   refresh.addEventListener('click',load);
   setInterval(()=>{if(!document.hidden)load();},300000);
