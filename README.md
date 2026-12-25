@@ -43,7 +43,7 @@ This repository is the source of **[zimi.uz](https://zimi.uz/)**, my personal we
 | **YOLO Webcam** | Real-time object detection in the browser with Fast and Full modes | [Demo](https://zimidev.github.io/yolo-webcam/) · [Code](https://github.com/zimiDev/yolo-webcam) |
 | **CrowdMind** | Multi-agent simulation based on MiroFish/OASIS for exploring hypothetical reactions | [Walkthrough](https://github.com/zimiDev/crowdmind#-screenshots) · [Code](https://github.com/zimiDev/crowdmind) |
 | **BFS & DFS Lab** | Interactive graph traversal maze with playback and exercises | [Demo](https://zimidev.github.io/bfs_and_dfs_visualization/) · [Code](https://github.com/zimiDev/bfs_and_dfs_visualization) |
-| **UZEX AI** | Team text-to-SQL assistant; three merged PRs, offline API testing and deployment documentation | [Case study](https://zimi.uz/projects/uzex-ai.html) · [Code](https://github.com/zimiDev/uzex-ai) |
+| **Bird vs Forest** | ResNet-18 image classification; 60/60 on a held-out test set, with limitations documented | [Demo guide](https://github.com/zimiDev/bird-vs-forest#-demo) · [Code](https://github.com/zimiDev/bird-vs-forest) |
 
 ## 🛠 Tech & skills
 
