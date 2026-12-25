@@ -1,0 +1,47 @@
+name: Refresh LeetCode stats
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: leetcode-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch validated public statistics
+        run: |
+          python - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          endpoint = 'https://alfa-leetcode-api.onrender.com/zimidev/solved'
+          with urlopen(Request(endpoint, headers={'User-Agent':'zimi.uz-public-stats'}), timeout=35) as response:
+              data = json.load(response)
+          fields = ['solvedProblem','easySolved','mediumSolved','hardSolved']
+          stats = {key: data[key] for key in fields}
+          if any(type(v) is not int or v < 0 for v in stats.values()) or stats['solvedProblem'] != sum(stats[k] for k in fields[1:]):
+              raise ValueError('Invalid LeetCode statistics')
+          p = Path('data/leetcode.json')
+          previous = json.loads(p.read_text())
+          now = datetime.now(timezone.utc)
+          last = datetime.fromisoformat(previous['checkedAt'].replace('Z','+00:00')); last = last if last.tzinfo else last.replace(tzinfo=timezone.utc)
+          if any(stats[k] != previous.get(k) for k in fields) or (now-last).total_seconds() >= 86400:
+              stats['checkedAt'] = now.isoformat()
+              p.write_text(json.dumps(stats,indent=2)+'\n')
+          PY
+      - name: Publish changed snapshot
+        run: |
+          if git diff --quiet -- data/leetcode.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/leetcode.json
+          git commit -m 'Refresh public LeetCode statistics'
+          git pull --rebase origin main
+          git push origin HEAD:main
