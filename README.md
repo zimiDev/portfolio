@@ -1,17 +1,95 @@
-# Personal Portfolio
+<div align="center">
 
-A personal website presenting Azimjon Yusupov’s profile and developer journey.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/logo-dark.svg">
+  <img src="./docs/logo-light.svg" alt="ZIMI" width="380">
+</picture>
 
-## Built with
+**Azimjon Yusupov · Software & AI Engineer**
 
-- HTML, CSS and JavaScript
+Turning curiosity into code: intelligent systems, computer vision experiments and backend software.
 
-## Run locally
+[![Website](https://img.shields.io/badge/website-zimi.uz-00c97a)](https://zimi.uz/)
+![Built with](https://img.shields.io/badge/built%20with-HTML%20%7C%20CSS%20%7C%20JS-0d1117)
+[![LeetCode stats](https://img.shields.io/badge/LeetCode-auto--synced-00c97a)](./.github/workflows)
 
-Clone the repository and open `index.html` in a browser.
+[Live site](https://zimi.uz/) · [Featured projects](#-featured-projects) · [Run locally](#-run-locally) · [Contact](#-contact)
 
-## Links
+</div>
 
-- [Website](https://zimi.uz/)
-- [GitHub profile](https://github.com/zimiDev)
+---
 
+## ✨ About
+
+This repository is the source of **[zimi.uz](https://zimi.uz/)**, my personal website. It presents my profile, projects and developer journey, from mathematics and exact sciences to AI Solutions & Applications at PDP University.
+
+> *"I like understanding how things work, not just making them work."*
+
+## 🧩 What's on the site
+
+| Section | Content |
+|---------|---------|
+| **Home** | Intro, role and links |
+| **Stats** | Live GitHub and LeetCode statistics, plus a LinkedIn profile snapshot |
+| **Projects** | Filterable project cards (AI / ML, Software) with demos and code links |
+| **Skills** | Tools and technologies I work with |
+| **About** | Background and education |
+| **Contact** | Email and social links |
+
+## 🚀 Featured projects
+
+| Project | Description | Links |
+|---------|-------------|-------|
+| **CrowdMind** | Multi-agent social simulation: upload a document and AI agents predict how people will react | [Code](https://github.com/zimiDev/crowdmind) |
+| **YOLO Webcam** | Real-time object detection in the browser with Fast and Full modes | [Demo](https://zimidev.github.io/yolo-webcam/) · [Code](https://github.com/zimiDev/yolo-webcam) |
+| **UZEX AI** | LLM-powered commodity analytics with validated SQL and evidence-backed results | [Code](https://github.com/zimiDev/uzex-ai) |
+| **BFS & DFS Lab** | Interactive graph traversal maze with playback and exercises | [Demo](https://zimidev.github.io/bfs_and_dfs_visualization/) · [Code](https://github.com/zimiDev/bfs_and_dfs_visualization) |
+
+## 🛠 Tech & skills
+
+`Python` `FastAPI` `PostgreSQL` `Docker` `Linux` `JavaScript` `Git` `YOLO` `Computer Vision` `LLM` `Applied AI`
+
+## ⚙️ Built with
+
+- Plain **HTML, CSS and JavaScript**, with no framework or build step
+- **GitHub Pages** hosting with a custom domain (`CNAME`)
+- **GitHub Actions** workflow that refreshes LeetCode stats into `data/leetcode.json`
+
+## 💻 Run locally
+
+```bash
+git clone https://github.com/zimiDev/portfolio.git
+cd portfolio
+python3 -m http.server 8000   # or open index.html directly
+```
+
+Then open **http://localhost:8000**.
+
+## 📁 Project structure
+
+```
+portfolio/
+├── index.html          page markup
+├── styles.css, *.css   design, motion and section styles
+├── script.js           stats loading, filters, interactions
+├── assets/             images and illustrations
+├── data/               LeetCode stats snapshot
+└── .github/workflows/  scheduled stats refresh
+```
+
+## 📬 Contact
+
+- 🌐 [zimi.uz](https://zimi.uz/)
+- 🐙 [github.com/zimiDev](https://github.com/zimiDev)
+- 💼 [LinkedIn](https://linkedin.com/in/zimidev)
+- ✈️ [Telegram](https://t.me/zimidev)
+- 🧮 [LeetCode](https://leetcode.com/u/zimidev/)
+- ✉️ zimidevs@gmail.com
+
+<div align="center">
+
+**THINK. BUILD. EVOLVE.**
+
+© 2026 Azimjon Yusupov
+
+</div>
