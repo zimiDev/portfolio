@@ -60,6 +60,89 @@
 .stats-panel{padding:22px}
 .stats-panel .section-head{padding:0;margin-bottom:16px}
 @media(max-width:760px){.stats-panel{padding:14px}.hero-social a{font-size:12px;padding:9px 10px}.hero-social{margin-top:18px;gap:7px}}
+
+.lc-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#bcb3c9;font-size:11px}.lc-meta #lc-ranking{color:#e6c282;font-weight:700}.difficulty-track i{min-width:0}.difficulty strong{white-space:nowrap}
+@media(max-width:760px){
+  html{scroll-padding-top:76px}
+  .nav-shell{background:#090812f7;backdrop-filter:blur(14px)}
+  .nav-links{background:#151020;box-shadow:0 12px 25px #07050cd9;padding:10px 20px 16px}
+  .nav-links a{min-height:46px;display:flex;align-items:center}
+  .hero-inner{padding:23px 0 17px}
+  .hero-content .eyebrow{font-size:clamp(25px,7vw,36px);margin-bottom:2px;line-height:1.15}
+  .hero-content>br{display:none}
+  .hero h1{font-size:clamp(77px,24.5vw,116px);line-height:.96;max-width:100%;margin:4px 0 8px}
+  .hero-underline{width:min(240px,82%);height:9px;margin-bottom:14px}
+  .hero-role{font-size:clamp(13px,3.6vw,16px);gap:5px;letter-spacing:.025em}
+  .hero-name{font-size:13px;margin:4px 0 8px}
+  .hero-desc{font-size:14px;line-height:1.5;max-width:100%}
+  .hero-actions{display:grid;grid-template-columns:1.1fr 1fr;gap:8px;margin-top:15px;max-width:430px}
+  .hero-actions .button{padding:10px 8px;min-height:44px;font-size:12px;gap:5px;justify-content:center;white-space:nowrap}
+  .hero-social{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:430px;margin-top:11px}
+  .hero-social a{justify-content:center;gap:4px;padding:8px 4px;min-height:44px;font-size:11px}
+  .hero-social a img{width:16px;height:16px;flex:none}
+  .hero-art{width:100%;height:auto;aspect-ratio:1672/941;object-fit:contain;object-position:center}
+  .sections{gap:14px;margin-top:14px}
+  .stats-panel{padding:12px}
+  .stats-panel .section-head{margin-bottom:12px;gap:8px;align-items:center}
+  .stats-panel .section-title{font-size:clamp(20px,6.8vw,28px);line-height:1.1}
+  .stats-panel .inkline{display:none}
+  .stats-refresh{padding:9px 10px;min-height:42px;font-size:11px}
+  .stats-grid{gap:10px}
+  .stats-card{padding:13px;gap:12px}
+  .stats-card-head{gap:7px}
+  .stats-identity h3{font-size:16px}
+  .stats-state{font-size:10px}
+  .stats-identity small{font-size:11px}
+  .gh-metrics{gap:8px}
+  .gh-metrics>div{padding:10px}
+  .gh-metrics strong{font-size:25px}
+  .stats-foot{font-size:10px;padding-top:9px;gap:5px}
+  .stats-foot a{min-height:24px;display:inline-flex;align-items:center}
+  .leet-details{grid-template-columns:clamp(88px,28vw,122px) minmax(0,1fr);gap:12px}
+  .solved-ring{width:clamp(88px,28vw,122px);height:clamp(88px,28vw,122px);padding:7px}
+  .solved-ring strong{font-size:clamp(23px,7.5vw,34px)}
+  .solved-ring span{font-size:10px}
+  .difficulty strong,.difficulty>div:first-child{font-size:11px}
+  .difficulty-list{gap:10px}
+  .career-main{gap:12px}
+  .career-main h4{margin-bottom:6px}
+  .career-numbers{margin-top:10px}
+  .career-bio>span{font-size:12px}
+  .stats-disclaimer{font-size:11px;margin-top:10px}
+  .feature-copy,.project-body,.about-copy{overflow-wrap:anywhere}
+  .filters{flex-wrap:wrap}
+  .filter,.menu-toggle{min-height:44px}
+  .project-links a,.socials a{min-height:38px;display:inline-flex;align-items:center}
+}
+@media(max-width:360px){
+  .hero-actions .button{font-size:11px;padding-inline:5px}
+  .hero-social a{font-size:10px;padding-inline:2px;gap:3px}
+  .hero-social a img{width:14px;height:14px}
+  .stats-panel{padding:9px}
+  .stats-card{padding:11px}
+  .stats-identity .profile-logo{height:36px;width:36px}
+  .stats-state{white-space:normal;text-align:right}
+  .career-main{grid-template-columns:1fr}
+}
+
+@media(max-width:760px){
+  .hero-content .eyebrow{display:block}
+  .hero-content h1{display:inline-block;margin-top:6px}
+  .hero-inner{padding-top:21px}
+  .feature-visual{grid-template-columns:1fr;min-height:0}
+  .feature-visual .art-tile{aspect-ratio:16/9;height:auto;min-height:0}
+  .feature-stats{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:12px}
+  .feature-stats small{font-size:11px}
+  .feature-stats .device-note{font-size:11px}
+  .sample-link{align-self:center}
+}
+@media(max-width:480px){
+  .projects,.projects.is-filtered{grid-template-columns:1fr}
+  .project-art.art-tile{aspect-ratio:16/9}
+  .project-body{padding:15px}
+  .project h3{font-size:19px}
+  .project p{font-size:13px}
+}
 </style>
 </head>
 <body id="top">
@@ -82,12 +165,12 @@
     </article>
     <article class="stats-card leet-card">
       <div class="stats-card-head"><a class="stats-identity" href="https://leetcode.com/u/zimidev/"><span class="profile-logo"><img src="https://cdn.simpleicons.org/leetcode/FFA116" alt="" loading="lazy"></span><span><h3>LeetCode ↗</h3><small>@zimidev</small></span></a><span class="stats-state" id="lc-state" data-state="saved" role="status">Snapshot</span></div>
-      <div class="leet-details"><div class="solved-ring" id="lc-ring" style="--easy:70.87%;--medium:93.20%"><div><strong id="lc-total">103</strong><span>Solved</span></div></div><div class="difficulty-list">
-        <div class="difficulty easy"><div><span>Easy</span><strong id="lc-easy">73</strong></div><div class="difficulty-track"><i id="lc-easy-bar" style="width:70.87%"></i></div></div>
-        <div class="difficulty medium"><div><span>Medium</span><strong id="lc-medium">23</strong></div><div class="difficulty-track"><i id="lc-medium-bar" style="width:22.33%"></i></div></div>
-        <div class="difficulty hard"><div><span>Hard</span><strong id="lc-hard">7</strong></div><div class="difficulty-track"><i id="lc-hard-bar" style="width:6.80%"></i></div></div>
+      <div class="leet-details"><div class="solved-ring" id="lc-ring" style="--easy:70.87%;--medium:93.20%"><div><strong id="lc-total">103</strong><span>Solved mix</span></div></div><div class="difficulty-list">
+        <div class="difficulty easy"><div><span>Easy</span><strong id="lc-easy">73 / 982</strong></div><div class="difficulty-track"><i id="lc-easy-bar" style="width:7.43%"></i></div></div>
+        <div class="difficulty medium"><div><span>Medium</span><strong id="lc-medium">23 / 2,166</strong></div><div class="difficulty-track"><i id="lc-medium-bar" style="width:1.06%"></i></div></div>
+        <div class="difficulty hard"><div><span>Hard</span><strong id="lc-hard">7 / 1,004</strong></div><div class="difficulty-track"><i id="lc-hard-bar" style="width:0.70%"></i></div></div>
       </div></div>
-      <div class="stats-foot"><span id="lc-time">Checked 24 Dec 2026</span><a href="https://leetcode.com/u/zimidev/">Solutions profile ↗</a></div>
+      <div class="lc-meta"><span id="lc-denominator">4,152 available</span><span id="lc-ranking">Global rank #1,710,069</span><span id="lc-source">Profile snapshot</span></div><div class="stats-foot"><span id="lc-time">Checked 24 Dec 2026</span><a href="https://leetcode.com/u/zimidev/">Solutions profile ↗</a></div>
     </article>
     <article class="stats-card career-card">
       <div class="stats-card-head"><a class="stats-identity" href="https://linkedin.com/in/zimidev"><span class="profile-logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="" loading="lazy"></span><span><h3>LinkedIn ↗</h3><small>Professional profile</small></span></a><span class="stats-state" data-state="saved">Profile snapshot</span></div>
@@ -97,7 +180,7 @@
       <div class="stats-foot"><span>Profile reviewed 24 Dec 2026</span><a href="https://linkedin.com/in/zimidev">Full profile ↗</a></div>
     </article>
   </div>
-  <p class="stats-disclaimer">GitHub and LeetCode check for updates every 5 minutes while this page is open. LeetCode uses Alfa LeetCode API with a repository snapshot as backup. LinkedIn is a dated profile snapshot.</p>
+  <p class="stats-disclaimer">GitHub and LeetCode check for updates every 5 minutes while this page is open. LeetCode uses public Stats API providers with a dated repository snapshot as backup. LinkedIn is a dated profile snapshot.</p>
 </section>
 <section class="panel featured" aria-labelledby="featured-title"><div class="feature-copy"><h2 class="section-title" id="featured-title">FEATURED<br><span>BUILD.</span></h2><h3>YOLO Webcam</h3><p>Real-time object detection in your browser. Switch between Fast and Full modes to explore computer vision on-device.</p><a class="feature-action" href="https://zimidev.github.io/yolo-webcam/">Launch live demo <span aria-hidden="true">↗</span></a></div><div class="feature-visual"><div class="art-tile art-studio"><a class="feature-demo" href="https://zimidev.github.io/yolo-webcam/"><b aria-hidden="true">▶</b> Try live demo</a></div><div class="feature-stats"><div><strong>80</strong><small>Fast classes</small></div><div><strong>1,500</strong><small>Full mode classes</small></div><p class="device-note">Browser inference<br>YOLOv8n + YOLO-World</p><a class="sample-link" href="https://raw.githubusercontent.com/zimiDev/yolo-webcam/main/assets/demo.jpg">View actual sample ↗</a></div></div></section>
 <section class="panel" id="projects" aria-labelledby="work-title"><div class="section-head"><h2 class="section-title" id="work-title">MY <span>PROJECTS.</span><i class="inkline" aria-hidden="true"></i></h2><div class="filters" role="group" aria-label="Filter projects"><button class="filter" type="button" data-filter="all" aria-pressed="true">All</button><button class="filter" type="button" data-filter="ai" aria-pressed="false">AI / ML</button><button class="filter" type="button" data-filter="software" aria-pressed="false">Software</button></div></div>
@@ -169,25 +252,43 @@ const links=[...nav.querySelectorAll('a')],zones=[document.querySelector('.hero'
     put('gh-stars',repos.reduce((sum,r)=>sum+r.stargazers_count,0));
     put('gh-forks',repos.reduce((sum,r)=>sum+r.forks_count,0));
   }
+  function normalizeLeet(data) {
+    const total=data.totalSolved??data.solvedProblem;
+    const nums=[total,data.easySolved,data.mediumSolved,data.hardSolved];
+    if(nums.some(n=>!numeric(n))||total!==nums[1]+nums[2]+nums[3])throw new Error('Invalid LeetCode response');
+    const totals=[data.totalQuestions,data.totalEasy,data.totalMedium,data.totalHard];
+    const full=totals.every(numeric)&&totals[0]===totals[1]+totals[2]+totals[3]&&totals.every((n,i)=>n>=nums[i]);
+    return {nums,totals:full?totals:null,ranking:numeric(data.ranking)?data.ranking:null};
+  }
   async function leetcode(){
-    let data, cached=false;
-    try {data=await json('https://alfa-leetcode-api.onrender.com/zimidev/solved');}
-    catch {
+    // Both public JSON endpoints are independent of GitHub Actions billing.
+    const sources=[
+      'https://leetcode-api-faisalshohag.vercel.app/zimidev',
+      'https://alfa-leetcode-api.onrender.com/zimidev/solved'
+    ];
+    let result,checked=null,source;
+    for(const url of sources){
+      try {result=normalizeLeet(await json(url));source=url.includes('vercel')?'LeetCode Stats API':'Alfa LeetCode API';break;}
+      catch {/* Try the next documented public stats provider. */}
+    }
+    if(!result){
       const file=await json('https://api.github.com/repos/zimiDev/portfolio/contents/data/leetcode.json?ref=main');
-      data=JSON.parse(atob(file.content.replace(/\s/g,'')));
+      const data=JSON.parse(atob(file.content.replace(/\s/g,'')));
       if(!data.checkedAt||Number.isNaN(Date.parse(data.checkedAt)))throw new Error('Invalid snapshot time');
-      cached=true;
+      result=normalizeLeet(data);checked=data.checkedAt;source='Repository snapshot';
     }
-    const nums=[data.solvedProblem,data.easySolved,data.mediumSolved,data.hardSolved];
-    if(nums.some(n=>!numeric(n))||nums[0]!==nums[1]+nums[2]+nums[3])throw new Error('Invalid LeetCode response');
-    const [total,e,m,h]=nums;
+    const [total,e,m,h]=result.nums;
     const pct=n=>total?100*n/total:0;
-    put('lc-total',total);
-    for(const [id,n] of [['easy',e],['medium',m],['hard',h]]){
-      put('lc-'+id,n);el('lc-'+id+'-bar').style.width=pct(n)+'%';
+    put('lc-total',total);el('lc-denominator').textContent=result.totals?result.totals[0].toLocaleString('en-US')+' available':'';
+    el('lc-ranking').textContent=result.ranking?'Global rank #'+result.ranking.toLocaleString('en-US'):'Solved by difficulty';
+    for(const [i,id,n] of [[1,'easy',e],[2,'medium',m],[3,'hard',h]]){
+      el('lc-'+id).textContent=n.toLocaleString('en-US')+(result.totals?' / '+result.totals[i].toLocaleString('en-US'):'');
+      el('lc-'+id+'-bar').style.width=(result.totals&&result.totals[i]?100*n/result.totals[i]:pct(n))+'%';
     }
-    el('lc-ring').style.background=total?'':'#ffffff11';el('lc-ring').style.setProperty('--easy',pct(e)+'%');el('lc-ring').style.setProperty('--medium',pct(e+m)+'%');
-    return cached?data.checkedAt:null;
+    el('lc-ring').style.background=total?'':'#ffffff11';
+    el('lc-ring').style.setProperty('--easy',pct(e)+'%');el('lc-ring').style.setProperty('--medium',pct(e+m)+'%');
+    el('lc-source').textContent=source;
+    return checked;
   }
   async function update(key,fn){
     state(key,'loading','Updating…');
@@ -195,10 +296,10 @@ const links=[...nav.querySelectorAll('a')],zones=[document.querySelector('.hero'
     catch {state(key,'error','Saved · API unavailable');}
   }
   async function load(){
-    if(busy||Date.now()-lastAttempt<30000)return;
+    if(busy||Date.now()-lastAttempt<10000)return;
     busy=true;lastAttempt=Date.now();refresh.disabled=true;
     try {await Promise.all([update('gh',github),update('lc',leetcode)]);}
-    finally{busy=false;setTimeout(()=>{refresh.disabled=false;},Math.max(0,30000-(Date.now()-lastAttempt)));}
+    finally{busy=false;setTimeout(()=>{refresh.disabled=false;},Math.max(0,10000-(Date.now()-lastAttempt)));}
   }
   refresh.addEventListener('click',load);
   setInterval(()=>{if(!document.hidden)load();},300000);
