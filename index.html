@@ -52,11 +52,19 @@
   .hero:before{background:none}
   .hero-star{display:none}
 }
+
+.hero-social{gap:10px;margin-top:22px}
+.hero-social a{display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid #553c77;background:#130d20e8;border-radius:9px;color:#f0e9fc;font-size:13px;white-space:nowrap}
+.hero-social a img{width:19px;height:19px}
+.hero-social a:hover{background:#2b1742;border-color:#b77bff;color:#fff}
+.stats-panel{padding:22px}
+.stats-panel .section-head{padding:0;margin-bottom:16px}
+@media(max-width:760px){.stats-panel{padding:14px}.hero-social a{font-size:12px;padding:9px 10px}.hero-social{margin-top:18px;gap:7px}}
 </style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav-shell"><div class="wrap nav"><a class="brand" href="#top" aria-label="ZIMI home">ZI<i>MI.</i></a><nav class="nav-links" id="nav-links" aria-label="Main navigation"><a href="#top" aria-current="location">Home</a><a href="#projects">Projects</a><a href="#profiles">Stats</a><a href="#stack">Skills</a><a href="#about">About</a><a href="#connect">Contact</a></nav><a class="nav-contact" href="https://github.com/zimiDev">GitHub <span aria-hidden="true">↗</span></a><button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links" aria-expanded="false">☰</button></div></header>
+<header class="nav-shell"><div class="wrap nav"><a class="brand" href="#top" aria-label="ZIMI home">ZI<i>MI.</i></a><nav class="nav-links" id="nav-links" aria-label="Main navigation"><a href="#top" aria-current="location">Home</a><a href="#profiles">Stats</a><a href="#projects">Projects</a><a href="#stack">Skills</a><a href="#about">About</a><a href="#connect">Contact</a></nav><a class="nav-contact" href="https://github.com/zimiDev">GitHub <span aria-hidden="true">↗</span></a><button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="nav-links" aria-expanded="false">☰</button></div></header>
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
 <div class="wrap hero-inner"><div class="hero-content"><p class="eyebrow">Hey, I'm</p><br><h1 id="hero-title">ZI<span>MI.</span></h1><div class="hero-underline" aria-hidden="true"></div><p class="hero-role">SOFTWARE <span style="color:var(--violet)">&amp;</span> AI ENGINEER</p><p class="hero-name">Azimjon Yusupov · Zimidev</p><p class="hero-desc">Turning curiosity into code. Building intelligent systems, computer vision experiments and backend software.</p><div class="hero-actions"><a class="button primary" href="#projects">Explore projects <span aria-hidden="true">↘</span></a><a class="button" href="#connect">Let's connect <span aria-hidden="true">↗</span></a></div><nav class="hero-social" aria-label="Developer profiles"><a href="https://github.com/zimiDev"><img src="https://cdn.simpleicons.org/github/ffffff" alt="">GitHub ↗</a><a href="https://linkedin.com/in/zimidev"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="">LinkedIn ↗</a><a href="https://leetcode.com/u/zimidev/"><img src="https://cdn.simpleicons.org/leetcode/FFA116" alt="">LeetCode ↗</a></nav></div></div>
@@ -64,14 +72,6 @@
 <span class="doodle hero-star" aria-hidden="true">✧</span>
 </section>
 <div class="wrap sections">
-<section class="panel featured" aria-labelledby="featured-title"><div class="feature-copy"><h2 class="section-title" id="featured-title">FEATURED<br><span>BUILD.</span></h2><h3>YOLO Webcam</h3><p>Real-time object detection in your browser. Switch between Fast and Full modes to explore computer vision on-device.</p><a class="feature-action" href="https://zimidev.github.io/yolo-webcam/">Launch live demo <span aria-hidden="true">↗</span></a></div><div class="feature-visual"><div class="art-tile art-studio"><a class="feature-demo" href="https://zimidev.github.io/yolo-webcam/"><b aria-hidden="true">▶</b> Try live demo</a></div><div class="feature-stats"><div><strong>80</strong><small>Fast classes</small></div><div><strong>1,500</strong><small>Full mode classes</small></div><p class="device-note">Browser inference<br>YOLOv8n + YOLO-World</p><a class="sample-link" href="https://raw.githubusercontent.com/zimiDev/yolo-webcam/main/assets/demo.jpg">View actual sample ↗</a></div></div></section>
-<section class="panel" id="projects" aria-labelledby="work-title"><div class="section-head"><h2 class="section-title" id="work-title">MY <span>PROJECTS.</span><i class="inkline" aria-hidden="true"></i></h2><div class="filters" role="group" aria-label="Filter projects"><button class="filter" type="button" data-filter="all" aria-pressed="true">All</button><button class="filter" type="button" data-filter="ai" aria-pressed="false">AI / ML</button><button class="filter" type="button" data-filter="software" aria-pressed="false">Software</button></div></div>
-<div class="projects">
-<article class="project" data-category="ai"><div class="project-art art-tile art-cv" role="img" aria-label="Cyberpunk concept art of machine vision and object detection"></div><div class="project-body"><h3>YOLO Webcam</h3><p>Real-time detection with Fast and Full modes, running locally in your browser.</p><div class="project-links"><a href="https://zimidev.github.io/yolo-webcam/">Live demo ↗</a><a href="https://github.com/zimiDev/yolo-webcam">Code ↗</a></div></div></article>
-<article class="project" data-category="ai"><div class="project-art art-tile art-data" role="img" aria-label="Concept art of a connected database and AI analytics pipeline"></div><div class="project-body"><h3>UZEX AI</h3><p>LLM-powered commodity analytics with validated SQL and evidence-backed results.</p><div class="project-links"><a href="https://github.com/zimiDev/uzex-ai">Repository ↗</a></div></div></article>
-<article class="project" data-category="software"><div class="project-art art-tile art-graph" role="img" aria-label="Concept art of a digital maze and graph traversal"></div><div class="project-body"><h3>BFS &amp; DFS Lab</h3><p>Explore graph traversal with an interactive maze, playback and exercises.</p><div class="project-links"><a href="https://zimidev.github.io/bfs_and_dfs_visualization/">Live demo ↗</a><a href="https://github.com/zimiDev/bfs_and_dfs_visualization">Code ↗</a></div></div></article>
-<article class="project" data-category="software"><div class="project-art art-tile art-bot" role="img" aria-label="Concept art of a robot assistant with conversation and scheduling symbols"></div><div class="project-body"><h3>Navbatchi Bot</h3><p>Telegram automation for rotating duty schedules and reminders.</p><div class="project-links"><a href="https://github.com/zimiDev/navbatchi-bot-">Repository ↗</a></div></div></article>
-</div></section>
 <section class="panel stats-panel" id="profiles" aria-labelledby="profiles-title">
   <div class="section-head stats-heading"><h2 class="section-title" id="profiles-title">DEVELOPER <span>STATS.</span><i class="inkline" aria-hidden="true"></i></h2><button class="stats-refresh" type="button" id="stats-refresh" aria-label="Refresh GitHub and LeetCode statistics">↻ <span>Refresh stats</span></button></div>
   <div class="stats-grid">
@@ -97,8 +97,16 @@
       <div class="stats-foot"><span>Profile reviewed 24 Dec 2026</span><a href="https://linkedin.com/in/zimidev">Full profile ↗</a></div>
     </article>
   </div>
-  <p class="stats-disclaimer">GitHub and LeetCode refresh every 5 minutes while this page is open. LeetCode data via Alfa LeetCode API. LinkedIn is a dated profile snapshot.</p>
+  <p class="stats-disclaimer">GitHub and LeetCode check for updates every 5 minutes while this page is open. LeetCode uses Alfa LeetCode API with a repository snapshot as backup. LinkedIn is a dated profile snapshot.</p>
 </section>
+<section class="panel featured" aria-labelledby="featured-title"><div class="feature-copy"><h2 class="section-title" id="featured-title">FEATURED<br><span>BUILD.</span></h2><h3>YOLO Webcam</h3><p>Real-time object detection in your browser. Switch between Fast and Full modes to explore computer vision on-device.</p><a class="feature-action" href="https://zimidev.github.io/yolo-webcam/">Launch live demo <span aria-hidden="true">↗</span></a></div><div class="feature-visual"><div class="art-tile art-studio"><a class="feature-demo" href="https://zimidev.github.io/yolo-webcam/"><b aria-hidden="true">▶</b> Try live demo</a></div><div class="feature-stats"><div><strong>80</strong><small>Fast classes</small></div><div><strong>1,500</strong><small>Full mode classes</small></div><p class="device-note">Browser inference<br>YOLOv8n + YOLO-World</p><a class="sample-link" href="https://raw.githubusercontent.com/zimiDev/yolo-webcam/main/assets/demo.jpg">View actual sample ↗</a></div></div></section>
+<section class="panel" id="projects" aria-labelledby="work-title"><div class="section-head"><h2 class="section-title" id="work-title">MY <span>PROJECTS.</span><i class="inkline" aria-hidden="true"></i></h2><div class="filters" role="group" aria-label="Filter projects"><button class="filter" type="button" data-filter="all" aria-pressed="true">All</button><button class="filter" type="button" data-filter="ai" aria-pressed="false">AI / ML</button><button class="filter" type="button" data-filter="software" aria-pressed="false">Software</button></div></div>
+<div class="projects">
+<article class="project" data-category="ai"><div class="project-art art-tile art-cv" role="img" aria-label="Cyberpunk concept art of machine vision and object detection"></div><div class="project-body"><h3>YOLO Webcam</h3><p>Real-time detection with Fast and Full modes, running locally in your browser.</p><div class="project-links"><a href="https://zimidev.github.io/yolo-webcam/">Live demo ↗</a><a href="https://github.com/zimiDev/yolo-webcam">Code ↗</a></div></div></article>
+<article class="project" data-category="ai"><div class="project-art art-tile art-data" role="img" aria-label="Concept art of a connected database and AI analytics pipeline"></div><div class="project-body"><h3>UZEX AI</h3><p>LLM-powered commodity analytics with validated SQL and evidence-backed results.</p><div class="project-links"><a href="https://github.com/zimiDev/uzex-ai">Repository ↗</a></div></div></article>
+<article class="project" data-category="software"><div class="project-art art-tile art-graph" role="img" aria-label="Concept art of a digital maze and graph traversal"></div><div class="project-body"><h3>BFS &amp; DFS Lab</h3><p>Explore graph traversal with an interactive maze, playback and exercises.</p><div class="project-links"><a href="https://zimidev.github.io/bfs_and_dfs_visualization/">Live demo ↗</a><a href="https://github.com/zimiDev/bfs_and_dfs_visualization">Code ↗</a></div></div></article>
+<article class="project" data-category="software"><div class="project-art art-tile art-bot" role="img" aria-label="Concept art of a robot assistant with conversation and scheduling symbols"></div><div class="project-body"><h3>Navbatchi Bot</h3><p>Telegram automation for rotating duty schedules and reminders.</p><div class="project-links"><a href="https://github.com/zimiDev/navbatchi-bot-">Repository ↗</a></div></div></article>
+</div></section>
 <section class="panel" id="stack" aria-labelledby="skills-title"><div class="section-head"><h2 class="section-title" id="skills-title">TOOLS <span>&amp;</span> SKILLS.<i class="inkline" aria-hidden="true"></i></h2></div><div class="skills">
 <div class="skill"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt=""></span>Python</div>
 <div class="skill"><span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" alt=""></span>FastAPI</div>
@@ -123,7 +131,7 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
 const buttons=[...document.querySelectorAll('.filter')],projects=[...document.querySelectorAll('.project')];
 for(const b of buttons)b.addEventListener('click',()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));projects.forEach(p=>p.hidden=b.dataset.filter!=='all'&&p.dataset.category!==b.dataset.filter);document.querySelector('.projects').classList.toggle('is-filtered',b.dataset.filter!=='all')});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('open')){closeMenu();menu.focus()}});
-const links=[...nav.querySelectorAll('a')],zones=[document.querySelector('.hero'),...['projects','profiles','stack','about','connect'].map(x=>document.getElementById(x))];function updateNav(){let current=0;for(let i=1;i<zones.length;i++)if(zones[i].getBoundingClientRect().top<=Math.min(innerHeight*.42,260))current=i;links.forEach((a,i)=>i===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))}let navFrame=0;addEventListener('scroll',()=>{if(!navFrame)navFrame=requestAnimationFrame(()=>{updateNav();navFrame=0})},{passive:true});updateNav();
+const links=[...nav.querySelectorAll('a')],zones=[document.querySelector('.hero'),...['profiles','projects','stack','about','connect'].map(x=>document.getElementById(x))];function updateNav(){let current=0;for(let i=1;i<zones.length;i++)if(zones[i].getBoundingClientRect().top<=Math.min(innerHeight*.42,260))current=i;links.forEach((a,i)=>i===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))}let navFrame=0;addEventListener('scroll',()=>{if(!navFrame)navFrame=requestAnimationFrame(()=>{updateNav();navFrame=0})},{passive:true});updateNav();
 (() => {
   const el = id => document.getElementById(id);
   const numeric = n => Number.isSafeInteger(n) && n >= 0;
@@ -162,7 +170,14 @@ const links=[...nav.querySelectorAll('a')],zones=[document.querySelector('.hero'
     put('gh-forks',repos.reduce((sum,r)=>sum+r.forks_count,0));
   }
   async function leetcode(){
-    const data=await json('https://alfa-leetcode-api.onrender.com/zimidev/solved');
+    let data, cached=false;
+    try {data=await json('https://alfa-leetcode-api.onrender.com/zimidev/solved');}
+    catch {
+      const file=await json('https://api.github.com/repos/zimiDev/portfolio/contents/data/leetcode.json?ref=main');
+      data=JSON.parse(atob(file.content.replace(/\s/g,'')));
+      if(!data.checkedAt||Number.isNaN(Date.parse(data.checkedAt)))throw new Error('Invalid snapshot time');
+      cached=true;
+    }
     const nums=[data.solvedProblem,data.easySolved,data.mediumSolved,data.hardSolved];
     if(nums.some(n=>!numeric(n))||nums[0]!==nums[1]+nums[2]+nums[3])throw new Error('Invalid LeetCode response');
     const [total,e,m,h]=nums;
@@ -172,10 +187,11 @@ const links=[...nav.querySelectorAll('a')],zones=[document.querySelector('.hero'
       put('lc-'+id,n);el('lc-'+id+'-bar').style.width=pct(n)+'%';
     }
     el('lc-ring').style.background=total?'':'#ffffff11';el('lc-ring').style.setProperty('--easy',pct(e)+'%');el('lc-ring').style.setProperty('--medium',pct(e+m)+'%');
+    return cached?data.checkedAt:null;
   }
   async function update(key,fn){
     state(key,'loading','Updating…');
-    try {await fn();saved[key]=now();state(key,'live','Live fetched');}
+    try {const checked=await fn();if(checked){saved[key]=checked.length===10?new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(checked)):new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Tashkent'}).format(new Date(checked))+' UZT';state(key,'saved','Synced snapshot');}else{saved[key]=now();state(key,'live','Live fetched');}}
     catch {state(key,'error','Saved · API unavailable');}
   }
   async function load(){
