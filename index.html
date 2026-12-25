@@ -143,6 +143,48 @@
   .project h3{font-size:19px}
   .project p{font-size:13px}
 }
+
+/* Responsive artwork: a separate full-figure mobile composition, not a cropped desktop image. */
+.hero-picture{display:contents}
+@media(max-width:760px){
+  .wrap{width:calc(100% - 32px)}
+  .nav{min-height:63px}
+  .brand{font-size:29px}
+  .nav-contact{display:none}
+  .menu-toggle{display:grid;place-items:center}
+  .nav-links{position:absolute;top:63px;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:0;border-bottom:1px solid #3e235e;max-height:calc(100dvh - 63px);overflow-y:auto}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:11px 12px;border-bottom:1px solid #342345;border-radius:7px}
+  .nav-links a[aria-current="location"]{background:#27133d;color:#fff}
+  .nav-links a:hover:after,.nav-links a[aria-current="location"]:after{display:none}
+  .hero{align-items:stretch}
+  .hero-content{max-width:100%}
+  .hero-inner{padding:19px 0 14px}
+  .hero-art{position:relative;inset:auto;width:100%;max-width:580px;height:auto;aspect-ratio:4/3;object-fit:contain;object-position:center;align-self:center;mask-image:none;margin:0;z-index:0}
+  .hero-social a{min-height:44px}
+  .sections{padding-top:14px;margin-top:0}
+  .stats-refresh{min-height:44px}
+  .stats-foot{font-size:11px;gap:5px 10px}
+  .stats-foot a{min-height:36px}
+  .feature-action{display:inline-flex;align-items:center;min-height:44px}
+  .project-links{gap:12px;flex-wrap:wrap}
+  .project-links a{min-height:44px}
+  .socials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .socials a{min-height:44px;justify-content:center;text-align:center}
+  .contact-side{min-width:0;width:100%}
+  .contact .mail{overflow-wrap:anywhere}
+}
+@media(max-width:360px){
+  .wrap{width:calc(100% - 22px)}
+  .hero-social a{font-size:11px;padding-inline:2px;gap:3px}
+  .hero-social a img{width:14px;height:14px}
+  .hero-inner{padding-top:16px;padding-bottom:12px}
+  .hero-desc{font-size:13px}
+  .contact h2{font-size:31px}
+  .stats-panel .section-head{align-items:flex-start;flex-direction:column}
+  .stats-panel .stats-refresh{min-height:44px}
+}
+
 </style>
 </head>
 <body id="top">
@@ -151,7 +193,7 @@
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
 <div class="wrap hero-inner"><div class="hero-content"><p class="eyebrow">Hey, I'm</p><br><h1 id="hero-title">ZI<span>MI.</span></h1><div class="hero-underline" aria-hidden="true"></div><p class="hero-role">SOFTWARE <span style="color:var(--violet)">&amp;</span> AI ENGINEER</p><p class="hero-name">Azimjon Yusupov · Zimidev</p><p class="hero-desc">Turning curiosity into code. Building intelligent systems, computer vision experiments and backend software.</p><div class="hero-actions"><a class="button primary" href="#projects">Explore projects <span aria-hidden="true">↘</span></a><a class="button" href="#connect">Let's connect <span aria-hidden="true">↗</span></a></div><nav class="hero-social" aria-label="Developer profiles"><a href="https://github.com/zimiDev"><img src="https://cdn.simpleicons.org/github/ffffff" alt="">GitHub ↗</a><a href="https://linkedin.com/in/zimidev"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="">LinkedIn ↗</a><a href="https://leetcode.com/u/zimidev/"><img src="https://cdn.simpleicons.org/leetcode/FFA116" alt="">LeetCode ↗</a></nav></div></div>
-<img class="hero-art" src="assets/zimi-hero-anime.webp" alt="Anime-style avatar of Azimjon Yusupov with a laptop and neon AI robot companion" width="1672" height="941" fetchpriority="high">
+<picture class="hero-picture"><source media="(max-width: 760px)" srcset="assets/zimi-hero-mobile.webp" width="960" height="720"><img class="hero-art" src="assets/zimi-hero-personal.webp" alt="Anime-style avatar of Azimjon Yusupov with a laptop and neon AI robot companion" width="1672" height="941" fetchpriority="high"></picture>
 <span class="doodle hero-star" aria-hidden="true">✧</span>
 </section>
 <div class="wrap sections">
@@ -211,6 +253,7 @@ const menu=document.querySelector('.menu-toggle'),nav=document.querySelector('.n
 const closeMenu=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation');menu.textContent='☰'};
 menu.addEventListener('click',()=>{if(nav.classList.contains('open')){closeMenu();return}nav.classList.add('open');menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','Close navigation');menu.textContent='×'});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+const mobileNav=matchMedia('(max-width: 760px)');mobileNav.addEventListener('change',e=>{if(!e.matches)closeMenu()});
 const buttons=[...document.querySelectorAll('.filter')],projects=[...document.querySelectorAll('.project')];
 for(const b of buttons)b.addEventListener('click',()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));projects.forEach(p=>p.hidden=b.dataset.filter!=='all'&&p.dataset.category!==b.dataset.filter);document.querySelector('.projects').classList.toggle('is-filtered',b.dataset.filter!=='all')});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('open')){closeMenu();menu.focus()}});
