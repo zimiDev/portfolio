@@ -1,17 +1,14 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/logo-dark.svg">
-  <img src="./docs/logo-light.svg" alt="ZIMI" width="380">
-</picture>
+<img src="./assets/hero-crimson-og.jpg" alt="ZimiDev — crimson stone portrait" width="780">
 
 **Azimjon Yusupov · Software & AI Engineer**
 
 Building dependable software and practical AI systems: backend infrastructure, applied machine learning and open-source engineering.
 
-[![Website](https://img.shields.io/badge/website-zimi.uz-00c97a)](https://zimi.uz/)
+[![Website](https://img.shields.io/badge/website-zimi.uz-b8252c)](https://zimi.uz/)
 ![Built with](https://img.shields.io/badge/built%20with-HTML%20%7C%20CSS%20%7C%20JS-0d1117)
-[![LeetCode stats](https://img.shields.io/badge/LeetCode-auto--synced-00c97a)](./.github/workflows)
+[![LeetCode stats](https://img.shields.io/badge/LeetCode-auto--synced-b8252c)](./.github/workflows)
 
 [Live site](https://zimi.uz/) · [CV](https://zimi.uz/cv/Azimjon_Yusupov_ML_AI_Engineer_CV.pdf) · [Featured projects](#-featured-projects) · [Run locally](#-run-locally) · [Contact](#-contact)
 
@@ -34,7 +31,7 @@ This repository is the source of **[zimi.uz](https://zimi.uz/)**, my personal en
 | **Stats** | Live GitHub and LeetCode statistics, plus a LinkedIn profile snapshot |
 | **Projects** | Seven public projects, filterable by AI / ML and Software, with demos and source links |
 | **Skills** | Tools and technologies I work with |
-| **About** | Background and education |
+| **About** | Education and engineering milestones, 2023–2026 |
 | **Contact** | Email and social links |
 
 ## 🚀 Featured projects

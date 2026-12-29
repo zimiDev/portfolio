@@ -20,7 +20,7 @@ document.addEventListener('keydown', event => {
 document.addEventListener('click', event => {
   if (!nav.contains(event.target) && !menu.contains(event.target) && nav.classList.contains('open')) setMenu(false);
 });
-matchMedia('(max-width: 830px)').addEventListener('change', event => { if (!event.matches) setMenu(false); });
+matchMedia('(max-width: 920px)').addEventListener('change', event => { if (!event.matches) setMenu(false); });
 
 const filters = [...document.querySelectorAll('.filter')];
 const projects = [...document.querySelectorAll('.project')];
@@ -36,10 +36,13 @@ filters.forEach(button => button.addEventListener('click', () => {
 const navLinks = [...nav.querySelectorAll('a')];
 const navSections = navLinks.map(link => document.querySelector(link.hash));
 function syncNavigation() {
+  const header = document.querySelector('.site-header');
+  if (header) header.classList.toggle('is-sticky', scrollY > 80);
   let current = null;
   for (const section of [...navSections].sort((a,b) => a.offsetTop - b.offsetTop)) {
     if (section.getBoundingClientRect().top <= Math.min(200, innerHeight * .35)) current = section.id;
   }
+  if (scrollY > 80 && scrollY + innerHeight >= document.documentElement.scrollHeight - 4) current = navSections[navSections.length - 1].id;
   navLinks.forEach(link => {
     if (link.hash === '#' + current) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
@@ -49,6 +52,7 @@ let frame = 0;
 addEventListener('scroll', () => {
   if (!frame) frame = requestAnimationFrame(() => { syncNavigation(); frame = 0; });
 }, { passive: true });
+addEventListener('resize', syncNavigation, { passive: true });
 syncNavigation();
 
 (() => {
@@ -57,7 +61,7 @@ syncNavigation();
   const format = n => n.toLocaleString('en-US');
   const put = (id, n) => { el(id).textContent = format(n); };
   const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Tashkent' });
-  const saved = { gh: '27 Dec 2026, 08:57 UZT', lc: '27 Dec 2026, 08:57 UZT' };
+  const saved = { gh: '29 Dec 2026, 09:54 UZT', lc: '29 Dec 2026, 09:54 UZT' };
   const refresh = el('stats-refresh');
   let busy = false, lastAttempt = 0;
   const state = (key, status, tag) => {
