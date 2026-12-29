@@ -7,7 +7,7 @@
 
 **Azimjon Yusupov · Software & AI Engineer**
 
-Turning curiosity into code: intelligent systems, computer vision experiments and backend software.
+Building dependable software and practical AI systems: backend infrastructure, applied machine learning and open-source engineering.
 
 [![Website](https://img.shields.io/badge/website-zimi.uz-00c97a)](https://zimi.uz/)
 ![Built with](https://img.shields.io/badge/built%20with-HTML%20%7C%20CSS%20%7C%20JS-0d1117)
@@ -21,7 +21,7 @@ Turning curiosity into code: intelligent systems, computer vision experiments an
 
 ## ✨ About
 
-This repository is the source of **[zimi.uz](https://zimi.uz/)**, my personal website. It presents my profile, projects and developer journey, from mathematics and exact sciences to AI Solutions & Applications at PDP University.
+This repository is the source of **[zimi.uz](https://zimi.uz/)**, my personal engineering portfolio. It presents documented experience, selected projects, technical skills and developer activity.
 
 > *"I like understanding how things work, not just making them work."*
 
@@ -29,9 +29,10 @@ This repository is the source of **[zimi.uz](https://zimi.uz/)**, my personal we
 
 | Section | Content |
 |---------|---------|
-| **Home** | Intro, role and links |
+| **Home** | Professional introduction, CV and profile links |
+| **Experience** | Kingdom LMS & ERP and Upward, as summarized in the public CV |
 | **Stats** | Live GitHub and LeetCode statistics, plus a LinkedIn profile snapshot |
-| **Projects** | Filterable project cards (AI / ML, Software) with demos and code links |
+| **Projects** | Seven public projects, filterable by AI / ML and Software, with demos and source links |
 | **Skills** | Tools and technologies I work with |
 | **About** | Background and education |
 | **Contact** | Email and social links |
@@ -73,8 +74,8 @@ Then open **http://localhost:8000**.
 ```
 portfolio/
 ├── index.html          page markup
-├── styles.css, *.css   design, motion and section styles
-├── script.js           legacy prototype script (not loaded by the current site)
+├── styles.css          responsive editorial design and section styles
+├── script.js           navigation, project filters, GitHub and LeetCode statistics
 ├── assets/             images and illustrations
 ├── data/               LeetCode stats snapshot
 └── .github/workflows/  scheduled stats refresh
