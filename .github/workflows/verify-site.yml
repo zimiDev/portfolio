@@ -1,0 +1,21 @@
+name: Portfolio verification
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'styles.css', 'script.js', 'assets/**', 'cv/**', 'data/**', 'tests/**', '.github/workflows/verify-site.yml']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Static references and data validation
+        run: python3 tests/check_site.py
+      - name: JavaScript syntax
+        run: node --check script.js
+      - name: Responsive browser checks
+        run: python3 tests/browser_check.py

@@ -1,0 +1,48 @@
+"""Check static portfolio references and accessible navigation; no external URL requests."""
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit, unquote
+import json
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+
+class Document(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids=set();self.duplicates=set();self.links=[];self.missing_alt=[]
+    def handle_starttag(self,tag,attrs):
+        attrs=dict(attrs)
+        if "id" in attrs:
+            id=attrs["id"]
+            if id in self.ids:self.duplicates.add(id)
+            self.ids.add(id)
+        for attr in ("href","src"):
+            if tag in {"a","link","script","img","source"} and attr in attrs:self.links.append(attrs[attr])
+        if tag=="img" and "alt" not in attrs:self.missing_alt.append(attrs.get("src","?"))
+
+def verify(root=ROOT):
+    doc=Document();doc.feed((root/"index.html").read_text())
+    failures=[f"Duplicate id: {id}" for id in sorted(doc.duplicates)]
+    failures += [f"Missing alt attribute: {p}" for p in doc.missing_alt]
+    checked=0
+    for link in doc.links:
+        parts=urlsplit(link)
+        if parts.scheme or parts.netloc: continue
+        if parts.path:
+            path=(root/unquote(parts.path).lstrip("/")).resolve()
+            if not path.is_relative_to(root.resolve()) or not path.is_file():
+                failures.append("Missing local reference: "+link)
+        elif parts.fragment and unquote(parts.fragment) not in doc.ids:
+            failures.append("Missing anchor: "+link)
+        checked+=1
+    data=json.loads((root/"data/leetcode.json").read_text())
+    keys=("solvedProblem","easySolved","mediumSolved","hardSolved")
+    if not all(type(data.get(k)) is int and data[k]>=0 for k in keys):
+        failures.append("Invalid saved statistics")
+    elif data[keys[0]]!=sum(data[k] for k in keys[1:]):
+        failures.append("Saved LeetCode counts disagree")
+    if not data.get("checkedAt"):failures.append("Saved statistics missing date")
+    if failures:raise SystemExit("\n".join(failures))
+    print(f"PASS: {checked} local references, unique element IDs, image alt attributes and saved LeetCode snapshot.")
+if __name__=="__main__":verify(Path(sys.argv[1]).resolve() if len(sys.argv)>1 else ROOT)
