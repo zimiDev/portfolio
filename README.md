@@ -71,8 +71,8 @@ Then open **http://localhost:8000**.
 ```
 portfolio/
 ├── index.html          page markup
-├── styles.css          responsive editorial design and section styles
-├── script.js           navigation, project filters, GitHub and LeetCode statistics
+├── styles.css          design tokens, layout and scroll scenes
+├── script.js           navigation, filters, WebGL scene, GitHub and LeetCode statistics
 ├── assets/             images and illustrations
 ├── data/               LeetCode stats snapshot
 └── .github/workflows/  scheduled stats refresh
