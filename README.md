@@ -18,7 +18,7 @@ Building dependable software and practical AI systems: backend infrastructure, a
 
 ## ✨ About
 
-This repository is the source of **[zimi.uz](https://zimi.uz/)**, my personal engineering portfolio. It presents documented experience, selected projects, technical skills and developer activity.
+This repository is the source of **[zimi.uz](https://zimi.uz/)**, my personal engineering portfolio as Azimjon Yusupov, also known as Zimi and ZimiDev. It presents documented experience, selected projects, technical skills and developer activity.
 
 > *"I like understanding how things work, not just making them work."*
 
