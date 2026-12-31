@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 import json
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,6 +37,21 @@ def verify(root=ROOT):
         elif parts.fragment and unquote(parts.fragment) not in doc.ids:
             failures.append("Missing anchor: "+link)
         checked+=1
+    html=(root/"index.html").read_text()
+    schema=re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)
+    try:
+        graph=json.loads(schema.group(1))["@graph"]
+        profile=next(item for item in graph if item["@type"]=="ProfilePage")
+        person=profile["mainEntity"]
+        if (person["@type"]!="Person" or person["name"]!="Azimjon Yusupov"
+            or "ZimiDev" not in person["alternateName"] or person["url"]!="https://zimi.uz/"
+            or person["jobTitle"]!="Software and AI Engineer"):
+            failures.append("Invalid professional identity structured data")
+    except (AttributeError,KeyError,TypeError,ValueError,StopIteration):
+        failures.append("Missing or malformed professional identity structured data")
+    for cls in ("github-metrics","leet-main","stats-meta","linkedin-metrics"):
+        if f'<div class="{cls}" data-nosnippet>' not in html:
+            failures.append("Missing search snippet control: "+cls)
     data=json.loads((root/"data/leetcode.json").read_text())
     keys=("solvedProblem","easySolved","mediumSolved","hardSolved")
     if not all(type(data.get(k)) is int and data[k]>=0 for k in keys):
