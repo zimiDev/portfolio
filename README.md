@@ -43,7 +43,7 @@ This repository is the source of **[zimi.uz](https://zimi.uz/)**, my personal en
 | **SociMorrow** | Decision Lab for repeatable synthetic-agent strategy comparisons, started as a fork of MiroFish; no real-world forecasts | [No-key browser demo](https://zimidev.github.io/socimorrow/) · [v1 release](https://github.com/zimiDev/socimorrow/releases/tag/v1.0.0) · [Code](https://github.com/zimiDev/socimorrow) |
 | **UZEX AI** | Team project for the UZEX AI Hackathon 2026: natural-language analytics with read-only DuckDB SQL | [Code](https://github.com/zimiDev/uzex-ai) |
 | **Inference Gateway** | Bounded concurrency, provider adapters, deadlines and local benchmarks | [Code](https://github.com/zimiDev/inference-gateway) |
-| **ZIMI Studio** | Local video studio with a browser timeline and optional Claude Code editor agents | [Code](https://github.com/zimiDev/zimi-studio) |
+| **VIDROK** | Local video studio with a browser timeline and optional Claude Code editor agents | [Code](https://github.com/zimiDev/vidrok) |
 | **BFS & DFS Lab** | Interactive graph traversal maze with playback and exercises | [Demo](https://zimidev.github.io/bfs_and_dfs_visualization/) · [Code](https://github.com/zimiDev/bfs_and_dfs_visualization) |
 | **Bird vs Forest** | ResNet-18 image classification; 60/60 on a held-out test set, with limitations documented | [Demo guide](https://github.com/zimiDev/bird-vs-forest#-demo) · [Code](https://github.com/zimiDev/bird-vs-forest) |
 | **SnapDesk** | Local finger-snap detection to hide and restore desktop windows, with optional dust animation | [Guide](https://zimi.uz/projects/snapdesk/) · [Code](https://github.com/zimiDev/snapdesk) |
