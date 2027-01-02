@@ -27,7 +27,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=pages-20270102">
+  <link rel="stylesheet" href="styles.css?v=vidrok-20270102">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -164,7 +164,7 @@
         <div class="section-heading"><div><h2 id="devops-title">DevOps &amp; delivery</h2></div><p class="section-description">How my code reaches the people who use it: tested, packaged, released and kept running.</p></div>
         <ol class="pipeline">
           <li class="pipeline-step"><h3>Test</h3><p>Checks run automatically on GitHub when the code of my public projects changes: tests, plus security scans in SociMorrow.</p><ul class="tech-list" aria-label="Tools"><li>GitHub Actions</li><li>pytest</li><li>CodeQL</li><li>pip-audit</li></ul><a class="text-link" href="https://github.com/zimiDev/socimorrow/tree/main/.github/workflows">SociMorrow workflows</a></li>
-          <li class="pipeline-step"><h3>Package</h3><p>Applications run in containers and report their state through health checks.</p><ul class="tech-list" aria-label="Tools"><li>Docker</li><li>Docker Compose</li><li>Health checks</li></ul><a class="text-link" href="https://github.com/zimiDev/zimi-studio/blob/main/Dockerfile">ZIMI Studio Dockerfile</a></li>
+          <li class="pipeline-step"><h3>Package</h3><p>Applications run in containers and report their state through health checks.</p><ul class="tech-list" aria-label="Tools"><li>Docker</li><li>Docker Compose</li><li>Health checks</li></ul><a class="text-link" href="https://github.com/zimiDev/vidrok/blob/main/Dockerfile">VIDROK Dockerfile</a></li>
           <li class="pipeline-step"><h3>Release</h3><p>For Kingdom Educational Center’s internal business software, automated tests must pass and the database is backed up before each deployment.</p><ul class="tech-list" aria-label="Tools"><li>GitHub Actions</li><li>Backups</li></ul><a class="text-link" href="cv/Azimjon_Yusupov_ML_AI_Engineer_CV.pdf">Details in CV</a></li>
           <li class="pipeline-step"><h3>Run</h3><p>Linux servers behind Nginx or Caddy, over HTTPS. UZEX AI includes a deploy script for this setup.</p><ul class="tech-list" aria-label="Tools"><li>Linux</li><li>Nginx</li><li>Caddy</li></ul><a class="text-link" href="https://github.com/zimiDev/uzex-ai/blob/main/deploy.sh">UZEX AI deploy script</a></li>
         </ol>
@@ -204,8 +204,11 @@
           <img class="explainer" src="assets/projects/gateway.jpg?v=crimson-20270102" width="1000" height="750" alt="Crimson campaign poster: illuminated red fibres pass through a narrow gate, symbolising controlled inference concurrency." loading="lazy" decoding="async">
         </article>
         <article data-shape="timeline" id="scene-studio" class="project" data-category="ai software">
-          <div class="project-content"><span class="project-type">Intelligent tools</span><h3>ZIMI Studio</h3><p class="plain">Turns raw footage or a few lines of text into a short vertical video, on your own computer.</p><p>Local video editor with a multi-track browser timeline, FFmpeg rendering and optional Claude Code editor agents. Development project.</p><ul class="tech-list"><li>Python</li><li>FFmpeg</li><li>MCP</li></ul><div class="project-links"><a class="text-link" href="https://github.com/zimiDev/zimi-studio#quick-start-in-3-steps">Run locally</a><a class="text-link secondary-link" href="https://github.com/zimiDev/zimi-studio">Source code</a></div></div>
-          <img class="explainer" src="assets/projects/studio.jpg?v=crimson-20270102" width="1000" height="750" alt="Crimson campaign poster: a film strip transforms text into a vertical city scene, with the headline From Idea to Motion." loading="lazy" decoding="async">
+          <div class="project-content"><span class="project-type">Intelligent tools</span><h3>VIDROK</h3><p class="plain">Turns raw footage or a few lines of text into a short vertical video, on your own computer.</p><p>Local video editor with a multi-track browser timeline, FFmpeg rendering and optional Claude Code editor agents. Development project.</p><ul class="tech-list"><li>Python</li><li>FFmpeg</li><li>MCP</li></ul><div class="project-links"><a class="text-link" href="https://github.com/zimiDev/vidrok#quick-start-in-3-steps">Run locally</a><a class="text-link secondary-link" href="https://github.com/zimiDev/vidrok">Source code</a></div></div>
+          <figure class="explainer vidrok-explainer" aria-label="VIDROK: from idea to motion">
+            <img src="assets/projects/vidrok-logo.png" alt="VIDROK logo" loading="lazy" decoding="async">
+            <figcaption><strong>From idea<br>to motion.</strong><span>Turn text and footage into vertical video.</span></figcaption>
+          </figure>
         </article>
         <article data-shape="graph" id="scene-bfs" class="project" data-category="software">
           <div class="project-content"><span class="project-type">Algorithms</span><h3><a href="projects/bfs-dfs-lab/">BFS &amp; DFS Lab</a></h3><p class="plain">Shows breadth-first and depth-first search on the same maze, one step at a time.</p><p>Interactive graph traversal maze with playback and exercises to explore breadth-first and depth-first search.</p><ul class="tech-list"><li>JavaScript</li><li>Graph traversal</li></ul><div class="project-links"><a class="text-link" href="projects/bfs-dfs-lab/">About the project</a><a class="text-link" href="https://zimidev.github.io/bfs_and_dfs_visualization/">Live demo</a><a class="text-link secondary-link" href="https://github.com/zimiDev/bfs_and_dfs_visualization">Source code</a></div></div>
