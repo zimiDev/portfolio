@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SnapDesk: gesture-based desktop automation | ZimiDev</title>
+  <meta name="description" content="A local desktop utility that recognises finger snaps through a microphone to hide and restore windows, with optional calibration and a dust effect.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ZimiDev">
+  <meta property="og:title" content="SnapDesk: gesture-based desktop automation">
+  <meta property="og:description" content="A local desktop utility that recognises finger snaps through a microphone to hide and restore windows, with optional calibration and a dust effect.">
+  <meta property="og:url" content="https://zimi.uz/projects/snapdesk/">
+  <meta property="og:image" content="https://zimi.uz/assets/projects/snapdesk.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="750">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#100b0b">
+  <link rel="canonical" href="https://zimi.uz/projects/snapdesk/">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" href="/assets/favicon-96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=pages-20270102">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://zimi.uz/projects/snapdesk/#project",
+      "name": "SnapDesk",
+      "description": "A local desktop utility that recognises finger snaps through a microphone to hide and restore windows, with optional calibration and a dust effect.",
+      "url": "https://zimi.uz/projects/snapdesk/",
+      "codeRepository": "https://github.com/zimiDev/snapdesk",
+      "programmingLanguage": [
+        "Python",
+        "JavaScript"
+      ],
+      "image": "https://zimi.uz/assets/projects/snapdesk.jpg",
+      "author": {
+        "@type": "Person",
+        "@id": "https://zimi.uz/#person",
+        "name": "Azimjon Yusupov",
+        "url": "https://zimi.uz/"
+      },
+      "license": "https://opensource.org/license/mit"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ZimiDev",
+          "item": "https://zimi.uz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "SnapDesk"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="page-header container">
+    <a class="brand" href="/" aria-label="ZimiDev home">ZimiDev</a>
+    <nav aria-label="Main navigation"><a href="/#work">All projects</a><a href="/#about">About me</a><a href="/#contact">Contact</a></nav>
+  </header>
+  <main id="main" class="project-page container" tabindex="-1">
+    <div class="project-intro">
+      <div>
+        <p class="project-type">Desktop automation</p>
+        <h1>SnapDesk</h1>
+        <p class="lead">Snap your fingers to hide your desktop windows, then snap again to restore them.</p>
+        <dl class="page-facts"><div><dt>My role</dt><dd>Author</dd></div><div><dt>Status</dt><dd>Development · open source</dd></div></dl>
+        <div class="page-actions"><a class="btn btn-primary" href="https://github.com/zimiDev/snapdesk">Source code</a><a class="btn btn-outline" href="https://github.com/zimiDev/snapdesk#install-on-windows">Installation guide</a></div>
+      </div>
+      <img src="/assets/projects/snapdesk.jpg?v=crimson-20270102" width="1000" height="750" alt="Crimson campaign poster: a finger snap and a desktop window dissolving into red particles, with the headline One Snap. Everything Changes." fetchpriority="high">
+    </div>
+    <div class="project-text">
+      <section>
+        <h2>What it does</h2>
+        <p>SnapDesk listens for a finger snap on your computer's microphone. A detected gesture hides desktop windows; another restores them. The animated backend makes windows dissolve into particles and reappear.</p>
+      </section>
+      <section>
+        <h2>How it works</h2>
+        <ul>
+          <li><b>Audio detection:</b> recognises a snap locally, with optional personal calibration and a two-snap mode to reduce accidental triggers.</li>
+          <li><b>Desktop integration:</b> controls windows on Windows and through a GNOME Shell 50 extension on Linux.</li>
+          <li><b>Animation:</b> the supported graphical backend renders a dust effect, with accompanying audio; on Windows without OpenGL 3.3, windows are simply minimised.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Privacy and limitations</h2>
+        <p>Audio processing is local. A microphone is required; other sudden sounds may trigger the detector without calibration. macOS is not supported, Linux support targets GNOME 50, and administrator-run windows on Windows are not minimised. The campaign image illustrates the intended effect, not a screenshot. Installation and platform details are documented in the repository.</p>
+      </section>
+      <section>
+        <h2>Project status</h2>
+        <p>Open-source development project. The repository includes installation instructions and automated checks. A published release was not available when this portfolio entry was prepared.</p>
+        <a class="text-link" href="https://github.com/zimiDev/snapdesk/actions">CI runs</a>
+      </section>
+      <section>
+        <h2>Built with</h2>
+        <ul class="tech-list"><li>Python</li><li>OpenGL</li><li>GNOME Shell</li><li>Audio processing</li></ul>
+      </section>
+    </div>
+    <nav class="page-next" aria-label="More projects"><a class="text-link" href="/projects/yolo-webcam/">Next project: YOLO Webcam</a><a class="text-link" href="/#work">All projects</a></nav>
+  </main>
+  <footer class="container footer"><a class="brand" href="/">ZimiDev</a><p>Built by <a class="text-link" href="/">Azimjon Yusupov</a>, Software &amp; AI Engineer in Tashkent</p></footer>
+</body>
+</html>

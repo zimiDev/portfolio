@@ -186,7 +186,7 @@ async function test(width) {
       brokenImages: imageResults.filter(image => !image.loaded).map(image => image.src),
       filters, filterResults, nav, pageErrors, snapshot,
       pass: layout.viewport === width && !layout.overflow &&
-        layout.projects === 7 && images && filters && nav && pageErrors.length === 0 &&
+        layout.projects === 8 && images && filters && nav && pageErrors.length === 0 &&
         snapshot.valid && snapshot.externalRequests === 0,
     };
   } finally {

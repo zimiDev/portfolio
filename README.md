@@ -29,7 +29,7 @@ This repository is the source of **[zimi.uz](https://zimi.uz/)**, my personal en
 | **Home** | Professional introduction, CV and profile links |
 | **Experience** | Kingdom LMS & ERP and Upward, as summarized in the public CV |
 | **Stats** | Live GitHub statistics and dated LeetCode and LinkedIn snapshots |
-| **Projects** | Seven public projects, filterable by AI / ML and Software, with demos and source links |
+| **Projects** | Eight public projects, filterable by AI / ML and Software, with demos and source links |
 | **Project pages** | What each project does, how it is built and where it falls short |
 | **Skills** | Tools and technologies I work with |
 | **About** | Education and engineering milestones, 2023–2026 |
@@ -46,6 +46,7 @@ This repository is the source of **[zimi.uz](https://zimi.uz/)**, my personal en
 | **ZIMI Studio** | Local video studio with a browser timeline and optional Claude Code editor agents | [Code](https://github.com/zimiDev/zimi-studio) |
 | **BFS & DFS Lab** | Interactive graph traversal maze with playback and exercises | [Demo](https://zimidev.github.io/bfs_and_dfs_visualization/) · [Code](https://github.com/zimiDev/bfs_and_dfs_visualization) |
 | **Bird vs Forest** | ResNet-18 image classification; 60/60 on a held-out test set, with limitations documented | [Demo guide](https://github.com/zimiDev/bird-vs-forest#-demo) · [Code](https://github.com/zimiDev/bird-vs-forest) |
+| **SnapDesk** | Local finger-snap detection to hide and restore desktop windows, with optional dust animation | [Guide](https://zimi.uz/projects/snapdesk/) · [Code](https://github.com/zimiDev/snapdesk) |
 
 ## 🛠 Tech & skills
 
@@ -72,7 +73,7 @@ Then open **http://localhost:8000**.
 ```
 portfolio/
 ├── index.html          page markup
-├── projects/           one page per project
+├── projects/           individual project pages
 ├── 404.html            page for unknown addresses
 ├── styles.css          design tokens, layout and scroll scenes
 ├── script.js           navigation, filters, WebGL scene, GitHub and LeetCode statistics
