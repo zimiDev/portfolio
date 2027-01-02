@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>zimi.uz design preview</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="scene.css">
+<link rel="stylesheet" href="styles.css?v=98124ea">
+<link rel="stylesheet" href="film.css?v=34c69d7">
 <script>
 {
-  // The moving scene is an extra: still pictures remain for reduced motion, low screens and no script.
-  const calm = matchMedia('(prefers-reduced-motion: reduce), (max-height: 499px)');
-  const set = () => document.documentElement.classList.toggle('m3d', !calm.matches);
+  // The film is an extra. Stills and text remain without script, with reduced motion, on very low screens and on slow or metered lines.
+  const calm = matchMedia('(prefers-reduced-motion: reduce), (max-height: 479px)');
+  const net = navigator.connection || {};
+  const set = () => document.documentElement.classList.toggle('cine', !(calm.matches || net.saveData || /2g|3g/.test(net.effectiveType || '')));
   set();
   calm.addEventListener('change', set);
 }
@@ -32,38 +33,51 @@
   </div>
 
   <section id="work" aria-label="Work">
-    <div class="scene" id="scene">
-      <div class="pin" aria-hidden="true"><div class="dev">
-        <i class="glow"></i><i class="b4"></i><i class="b3"></i><i class="b2"></i>
-        <i class="b1"><b class="keys"></b><b class="power"></b><b class="pad"></b></i>
-        <div class="lid"><div class="hinge"><i class="l1"></i><i class="l2"></i><i class="l3">
-          <img class="s1" srcset="img/screen-yolo-s.webp 720w, img/screen-yolo.webp 1280w" sizes="(max-width:860px) 74vw, 50vw" src="img/screen-yolo.webp" alt="" width="1280" height="800" loading="lazy">
-          <img class="s2" srcset="img/screen-decision-s.webp 720w, img/screen-decision.webp 1280w" sizes="(max-width:860px) 74vw, 50vw" src="img/screen-decision.webp" alt="" width="1280" height="800" loading="lazy">
-          <img class="s3" srcset="img/screen-vidrok-s.webp 720w, img/screen-vidrok.webp 1280w" sizes="(max-width:860px) 74vw, 50vw" src="img/screen-vidrok.webp" alt="" width="1280" height="800" loading="lazy">
-        </i></div></div>
-      </div></div>
-      <div class="steps wrap">
-        <article class="step"><div>
-          <img srcset="img/screen-yolo-s.webp 720w, img/screen-yolo.webp 1280w" sizes="(max-width:1160px) 92vw, 1120px" src="img/screen-yolo.webp" width="1280" height="800" alt="YOLO Webcam running on a street photo: boxes around three people and a bus, each with a name and a confidence score." loading="lazy">
+    <div class="reel">
+    <article class="act" data-seq="cam" data-n="72" data-still>
+      <div class="stage">
+        <div class="view">
+          <canvas width="1200" height="900" aria-hidden="true"></canvas>
+          <img class="still" src="img/cam.webp" srcset="img/cam-s.webp 1080w, img/cam.webp 1600w" sizes="(max-width:860px) 100vw, 900px" width="1200" height="900" alt="A camera with its lens taken apart along one line. On its sensor, boxes mark three people and a bus." loading="lazy">
+          <img class="app" src="img/screen-yolo.webp" srcset="img/screen-yolo-s.webp 720w, img/screen-yolo.webp 1280w" sizes="(max-width:860px) 100vw, 1100px" width="1280" height="800" alt="YOLO Webcam running on a street photo: boxes around three people and a bus, each with a name and a confidence score." loading="lazy">
+        </div>
+        <div class="wrap"><div class="say">
           <h2>YOLO Webcam</h2>
           <p>Detects and labels objects in a live camera or a photo. It runs in the browser, so no video is uploaded.</p>
           <div class="acts"><a href="#yolo-webcam">About the project</a><a href="https://zimidev.github.io/yolo-webcam/">Live demo</a></div>
-        </div></article>
-        <article class="step"><div>
-          <img srcset="img/screen-decision-s.webp 720w, img/screen-decision.webp 1280w" sizes="(max-width:1160px) 92vw, 1120px" src="img/screen-decision.webp" width="1280" height="800" loading="lazy" alt="AI Decision Lab results: a chart of average opinion over time for three strategies, and the final spread of opinion for each.">
+        </div></div>
+      </div>
+    </article>
+    <article class="act" data-seq="balls" data-n="84" data-still>
+      <div class="stage">
+        <div class="view">
+          <canvas width="1200" height="900" aria-hidden="true"></canvas>
+          <img class="still" src="img/balls.webp" srcset="img/balls-s.webp 1080w, img/balls.webp 1600w" sizes="(max-width:860px) 100vw, 900px" width="1200" height="900" alt="Steel, orange and blue balls run down three rails and settle into three bar charts." loading="lazy">
+          <img class="app" src="img/screen-decision.webp" srcset="img/screen-decision-s.webp 720w, img/screen-decision.webp 1280w" sizes="(max-width:860px) 100vw, 1100px" width="1280" height="800" alt="AI Decision Lab results: a chart of average opinion over time for three strategies, and the final spread of opinion for each." loading="lazy">
+        </div>
+        <div class="wrap"><div class="say">
           <h2>AI Decision Lab</h2>
           <p>Compares decisions by running them many times on a simulated population.</p>
           <p class="small">It began as a fork of MiroFish; the native engine and Decision Lab are my additions. The demo is rule-based, not a forecast of real people.</p>
           <div class="acts"><a href="https://zimidev.github.io/socimorrow/">Live demo</a><a href="https://github.com/zimiDev/socimorrow">Source code</a></div>
-        </div></article>
-        <article class="step"><div>
-          <img srcset="img/screen-vidrok-s.webp 720w, img/screen-vidrok.webp 1280w" sizes="(max-width:1160px) 92vw, 1120px" src="img/screen-vidrok.webp" width="1280" height="800" loading="lazy" alt="VIDROK editing a short video: the log of edits, and a timeline with clips, captions and audio.">
+        </div></div>
+      </div>
+    </article>
+    <article class="act" data-seq="film" data-n="72" data-still>
+      <div class="stage">
+        <div class="view">
+          <canvas width="1200" height="900" aria-hidden="true"></canvas>
+          <img class="still" src="img/film.webp" srcset="img/film-s.webp 1080w, img/film.webp 1600w" sizes="(max-width:860px) 100vw, 900px" width="1200" height="900" alt="A strip of film, cut in two places, with a phone playing the finished vertical video." loading="lazy">
+          <img class="app" src="img/screen-vidrok.webp" srcset="img/screen-vidrok-s.webp 720w, img/screen-vidrok.webp 1280w" sizes="(max-width:860px) 100vw, 1100px" width="1280" height="800" alt="VIDROK editing a short video: the log of edits, and a timeline with clips, captions and audio." loading="lazy">
+        </div>
+        <div class="wrap"><div class="say">
           <h2>VIDROK</h2>
           <p>Turns raw footage or a few lines of text into a short vertical video, on your own computer.</p>
           <p class="small">A local editor with a multi-track timeline, FFmpeg rendering and optional Claude Code agents. Still in development.</p>
           <div class="acts"><a href="https://github.com/zimiDev/vidrok">Source code</a></div>
-        </div></article>
+        </div></div>
       </div>
+    </article>
     </div>
 
     <div class="wrap">
@@ -162,23 +176,8 @@
   };
   addEventListener('hashchange', show);
   show();
-
-  if (!CSS.supports('animation-timeline: view()')) {
-    const scene = document.getElementById('scene');
-    document.documentElement.classList.add('poll');
-    let queued = false;
-    const draw = () => {
-      queued = false;
-      const r = scene.getBoundingClientRect();
-      const p = (innerHeight - r.top) / (innerHeight + r.height);
-      scene.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(4));
-    };
-    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
-    addEventListener('scroll', ask, { passive: true });
-    addEventListener('resize', ask);
-    draw();
-  }
 }
 </script>
+<script src="film.js?v=f79d57e" defer></script>
 </body>
 </html>
