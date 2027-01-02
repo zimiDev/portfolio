@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UZEX AI: ask exchange data in Uzbek or Russian | ZimiDev</title>
+  <meta name="description" content="UZEX AI answers questions about commodity exchange deals in Uzbek or Russian and shows the rows behind each answer. A team project for the UZEX AI Hackathon 2026.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ZimiDev">
+  <meta property="og:title" content="UZEX AI: ask exchange data in Uzbek or Russian">
+  <meta property="og:description" content="UZEX AI answers questions about commodity exchange deals in Uzbek or Russian and shows the rows behind each answer. A team project for the UZEX AI Hackathon 2026.">
+  <meta property="og:url" content="https://zimi.uz/projects/uzex-ai/">
+  <meta property="og:image" content="https://zimi.uz/assets/projects/uzex.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="750">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#100b0b">
+  <link rel="canonical" href="https://zimi.uz/projects/uzex-ai/">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" href="/assets/favicon-96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=pages-20270102">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareSourceCode",
+          "@id": "https://zimi.uz/projects/uzex-ai/#project",
+          "name": "UZEX AI",
+          "description": "UZEX AI answers questions about commodity exchange deals in Uzbek or Russian and shows the rows behind each answer. A team project for the UZEX AI Hackathon 2026.",
+          "url": "https://zimi.uz/projects/uzex-ai/",
+          "codeRepository": "https://github.com/zimiDev/uzex-ai",
+          "programmingLanguage": [
+            "Python"
+          ],
+          "image": "https://zimi.uz/assets/projects/uzex.jpg",
+          "maintainer": {
+            "@type": "Person",
+            "@id": "https://zimi.uz/#person",
+            "name": "Azimjon Yusupov",
+            "url": "https://zimi.uz/"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "ZimiDev",
+              "item": "https://zimi.uz/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "UZEX AI"
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="page-header container">
+    <a class="brand" href="/" aria-label="ZimiDev home">ZimiDev</a>
+    <nav aria-label="Main navigation"><a href="/#work">All projects</a><a href="/#about">About me</a><a href="/#contact">Contact</a></nav>
+  </header>
+  <main id="main" class="project-page container" tabindex="-1">
+    <div class="project-intro">
+      <div>
+        <p class="project-type">Team project, hackathon</p>
+        <h1>UZEX AI</h1>
+        <p class="lead">Answers questions about commodity exchange deals in Uzbek and Russian, and shows the rows behind each answer.</p>
+        <dl class="page-facts"><div><dt>My role</dt><dd>Repository maintainer, team of three</dd></div><div><dt>Started</dt><dd>November 2026</dd></div></dl>
+        <div class="page-actions"><a class="btn btn-primary" href="https://github.com/zimiDev/uzex-ai#demo-without-an-api-key">Read the demo guide</a><a class="btn btn-outline" href="https://github.com/zimiDev/uzex-ai">Source code</a></div>
+      </div>
+      <img src="/assets/projects/uzex.jpg?v=3" width="1000" height="750" alt="The question “How much raw cotton was sold in 2025?” asked in Uzbek, answered with 1.84 million tonnes." fetchpriority="high">
+    </div>
+    <div class="project-text">
+      <section>
+        <h2>What it does</h2>
+        <p>Ask “How much cotton was sold in 2025?” in Uzbek or Russian. The app works out the product, the dates and the unit, queries the deal registry and answers with the filters and rows it used. You can open the query and export the rows as CSV.</p>
+      </section>
+      <section>
+        <h2>How it keeps answers checkable</h2>
+        <ul>
+          <li>The model only proposes a query. The app validates it and runs it on a read-only DuckDB connection.</li>
+          <li>Figures and names are filled in from the returned rows by code, not written by the model.</li>
+          <li>A second query can be compared with the first when a verifier is set up.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>The team and my part</h2>
+        <p>Three of us took part in the UZEX AI Hackathon 2026 with this prototype. A teammate wrote most of the application code. I look after the public repository: documentation, offline API tests and automated checks. The <a class="text-link" href="https://github.com/zimiDev/uzex-ai#team">README credits each member</a>.</p>
+      </section>
+      <section>
+        <h2>What it is not</h2>
+        <p>It is a hackathon prototype, not an official UZEX product. The dataset was made for the event, and every company, tax number and amount in it is fictional.</p>
+      </section>
+      <section>
+        <h2>Built with</h2>
+        <ul class="tech-list"><li>FastAPI</li><li>DuckDB</li><li>Gemini</li><li>Docker</li><li>Caddy</li></ul>
+      </section>
+    </div>
+    <nav class="page-next" aria-label="More projects"><a class="text-link" href="/projects/inference-gateway/">Next project: Inference Gateway</a><a class="text-link" href="/#work">All projects</a></nav>
+  </main>
+  <footer class="container footer"><a class="brand" href="/">ZimiDev</a><p>Repository maintained by <a class="text-link" href="/">Azimjon Yusupov</a>, Software &amp; AI Engineer in Tashkent</p></footer>
+</body>
+</html>

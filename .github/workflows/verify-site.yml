@@ -2,7 +2,7 @@ name: Portfolio verification
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'styles.css', 'script.js', 'assets/**', 'cv/**', 'data/**', 'tests/**', 'scripts/**', '.github/workflows/refresh-leetcode.yml', '.github/workflows/verify-site.yml']
+    paths: ['index.html', 'styles.css', 'script.js', 'assets/**', 'projects/**', '404.html', 'sitemap.xml', 'cv/**', 'data/**', 'tests/**', 'scripts/**', '.github/workflows/refresh-leetcode.yml', '.github/workflows/verify-site.yml']
   pull_request:
   workflow_dispatch:
 permissions:

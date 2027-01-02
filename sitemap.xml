@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://zimi.uz/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zimi.uz/projects/yolo-webcam/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zimi.uz/projects/socimorrow/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zimi.uz/projects/uzex-ai/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zimi.uz/projects/inference-gateway/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zimi.uz/projects/bfs-dfs-lab/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://zimi.uz/projects/bird-vs-forest/</loc><lastmod>2027-01-02</lastmod></url>
 </urlset>

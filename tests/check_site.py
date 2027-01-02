@@ -24,21 +24,47 @@ class Document(HTMLParser):
             if tag in {"a","link","script","img","source"} and attr in attrs:self.links.append(attrs[attr])
         if tag=="img" and "alt" not in attrs:self.missing_alt.append(attrs.get("src","?"))
 
-def verify(root=ROOT):
-    doc=Document();doc.feed((root/"index.html").read_text())
-    failures=[f"Duplicate id: {id}" for id in sorted(doc.duplicates)]
-    failures += [f"Missing alt attribute: {p}" for p in doc.missing_alt]
+def check_page(root,page):
+    """Local links, anchors, unique ids and alt text of one page."""
+    doc=Document();doc.feed(page.read_text())
+    name=page.relative_to(root).as_posix()
+    failures=[f"{name}: duplicate id: {id}" for id in sorted(doc.duplicates)]
+    failures += [f"{name}: missing alt attribute: {p}" for p in doc.missing_alt]
     checked=0
     for link in doc.links:
         parts=urlsplit(link)
         if parts.scheme or parts.netloc: continue
         if parts.path:
-            path=(root/unquote(parts.path).lstrip("/")).resolve()
+            base=root if parts.path.startswith("/") else page.parent
+            path=(base/unquote(parts.path).lstrip("/")).resolve()
+            if path.is_dir(): path/="index.html"
             if not path.is_relative_to(root.resolve()) or not path.is_file():
-                failures.append("Missing local reference: "+link)
+                failures.append(f"{name}: missing local reference: {link}")
+            elif parts.fragment and path.suffix==".html":
+                target=Document();target.feed(path.read_text())
+                if unquote(parts.fragment) not in target.ids:
+                    failures.append(f"{name}: missing anchor: {link}")
         elif parts.fragment and unquote(parts.fragment) not in doc.ids:
-            failures.append("Missing anchor: "+link)
+            failures.append(f"{name}: missing anchor: {link}")
         checked+=1
+    return failures,checked
+
+def verify(root=ROOT):
+    failures=[];checked=0;titles=set();descriptions=set()
+    listed=re.findall(r"<loc>(.*?)</loc>",(root/"sitemap.xml").read_text())
+    for page in [root/"index.html",root/"404.html",*sorted((root/"projects").glob("*/index.html"))]:
+        found,count=check_page(root,page);failures+=found;checked+=count
+        if page.name=="404.html": continue
+        text=page.read_text();name=page.relative_to(root).as_posix()
+        for label,pattern,seen in (("title",r"<title>(.*?)</title>",titles),
+                                   ("description",r'<meta name="description" content="(.*?)">',descriptions)):
+            match=re.search(pattern,text)
+            if not match or match.group(1) in seen: failures.append(f"{name}: missing or repeated {label}")
+            else: seen.add(match.group(1))
+        if ORIGIN+name.removesuffix("index.html") not in listed: failures.append(f"{name}: not in the sitemap")
+        for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>',text,re.S):
+            try: json.loads(block)
+            except ValueError: failures.append(f"{name}: malformed structured data")
     html=(root/"index.html").read_text()
     schema=re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)
     try:
@@ -59,7 +85,7 @@ def verify(root=ROOT):
     for cls in ("github-metrics","leet-main","stats-meta","linkedin-metrics"):
         if f'<div class="{cls}" data-nosnippet>' not in html:
             failures.append("Missing search snippet control: "+cls)
-    for loc in re.findall(r"<loc>(.*?)</loc>",(root/"sitemap.xml").read_text()):
+    for loc in listed:
         page=root/loc[len(ORIGIN):]/"index.html"
         if not loc.startswith(ORIGIN) or not page.is_file():
             failures.append("Sitemap address without a page: "+loc)

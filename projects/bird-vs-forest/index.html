@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bird vs Forest: image classification with ResNet-18 | ZimiDev</title>
+  <meta name="description" content="A learning project that trains ResNet-18 to tell bird photos from forest photos: the data, the steps, 60 of 60 on the test set, and where the model fails.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ZimiDev">
+  <meta property="og:title" content="Bird vs Forest: image classification with ResNet-18">
+  <meta property="og:description" content="A learning project that trains ResNet-18 to tell bird photos from forest photos: the data, the steps, 60 of 60 on the test set, and where the model fails.">
+  <meta property="og:url" content="https://zimi.uz/projects/bird-vs-forest/">
+  <meta property="og:image" content="https://zimi.uz/assets/projects/bird.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="750">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#100b0b">
+  <link rel="canonical" href="https://zimi.uz/projects/bird-vs-forest/">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" href="/assets/favicon-96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=pages-20270102">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareSourceCode",
+          "@id": "https://zimi.uz/projects/bird-vs-forest/#project",
+          "name": "Bird vs Forest",
+          "description": "A learning project that trains ResNet-18 to tell bird photos from forest photos: the data, the steps, 60 of 60 on the test set, and where the model fails.",
+          "url": "https://zimi.uz/projects/bird-vs-forest/",
+          "codeRepository": "https://github.com/zimiDev/bird-vs-forest",
+          "programmingLanguage": [
+            "Python"
+          ],
+          "image": "https://zimi.uz/assets/projects/bird.jpg",
+          "author": {
+            "@type": "Person",
+            "@id": "https://zimi.uz/#person",
+            "name": "Azimjon Yusupov",
+            "url": "https://zimi.uz/"
+          },
+          "license": "https://opensource.org/license/mit"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "ZimiDev",
+              "item": "https://zimi.uz/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Bird vs Forest"
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="page-header container">
+    <a class="brand" href="/" aria-label="ZimiDev home">ZimiDev</a>
+    <nav aria-label="Main navigation"><a href="/#work">All projects</a><a href="/#about">About me</a><a href="/#contact">Contact</a></nav>
+  </header>
+  <main id="main" class="project-page container" tabindex="-1">
+    <div class="project-intro">
+      <div>
+        <p class="project-type">Deep learning</p>
+        <h1>Bird vs Forest</h1>
+        <p class="lead">Classifies a photo as bird or forest. A study in transfer learning, with its failures documented.</p>
+        <dl class="page-facts"><div><dt>My role</dt><dd>Author</dd></div><div><dt>Started</dt><dd>December 2026</dd></div></dl>
+        <div class="page-actions"><a class="btn btn-primary" href="https://github.com/zimiDev/bird-vs-forest">Source code</a><a class="btn btn-outline" href="https://github.com/zimiDev/bird-vs-forest#-demo">Demo guide</a></div>
+      </div>
+      <img src="/assets/projects/bird.jpg?v=3" width="1000" height="750" alt="Illustration: a drawn bird picture goes into a trained model and comes out as Bird; a drawn forest comes out as Forest." fetchpriority="high">
+    </div>
+    <div class="project-text">
+      <section>
+        <h2>What it does</h2>
+        <p>You give it a photo and it returns the probability of each class. If neither reaches 80%, it says that it is uncertain.</p>
+      </section>
+      <section>
+        <h2>How it was trained</h2>
+        <ul>
+          <li><b>Data:</b> 400 photos, 200 per class, from two public datasets.</li>
+          <li><b>Split:</b> 280 to train, 60 to tune and 60 kept aside for the final test. Duplicate detection ran before the split.</li>
+          <li><b>Model:</b> ResNet-18 that already knew ImageNet, with a new last layer. One epoch trained only that layer, then four trained the whole network.</li>
+          <li><b>Time:</b> about a minute and a half on an ordinary processor.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>The result, and what it means</h2>
+        <p>It got 60 of 60 test photos right. That is a small and easy test: the birds are close-ups and the forests contain no birds. Statistically, the true accuracy on photos like these could be about 94% or higher.</p>
+      </section>
+      <section>
+        <h2>Where it fails</h2>
+        <p>A model that knows two answers has to pick one of them. Shown buildings and streets, it said “forest” with full confidence. In a later experiment I added a third class, “other”, which got 135 of 135 on its own test set, but that does not prove it works on photos from elsewhere.</p>
+      </section>
+      <section>
+        <h2>Built with</h2>
+        <ul class="tech-list"><li>PyTorch</li><li>fastai</li><li>ResNet-18</li><li>Gradio</li></ul>
+      </section>
+    </div>
+    <nav class="page-next" aria-label="More projects"><a class="text-link" href="/projects/yolo-webcam/">Next project: YOLO Webcam</a><a class="text-link" href="/#work">All projects</a></nav>
+  </main>
+  <footer class="container footer"><a class="brand" href="/">ZimiDev</a><p>Built by <a class="text-link" href="/">Azimjon Yusupov</a>, Software &amp; AI Engineer in Tashkent</p></footer>
+</body>
+</html>

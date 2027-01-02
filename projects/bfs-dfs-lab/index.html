@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BFS and DFS visualizer: see both searches step by step | ZimiDev</title>
+  <meta name="description" content="BFS &amp; DFS Lab shows how breadth-first and depth-first search explore the same maze, one step at a time. Free, runs in the browser and works offline.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ZimiDev">
+  <meta property="og:title" content="BFS and DFS visualizer: see both searches step by step">
+  <meta property="og:description" content="BFS &amp; DFS Lab shows how breadth-first and depth-first search explore the same maze, one step at a time. Free, runs in the browser and works offline.">
+  <meta property="og:url" content="https://zimi.uz/projects/bfs-dfs-lab/">
+  <meta property="og:image" content="https://zimi.uz/assets/projects/bfs.jpg">
+  <meta property="og:image:width" content="1000">
+  <meta property="og:image:height" content="750">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#100b0b">
+  <link rel="canonical" href="https://zimi.uz/projects/bfs-dfs-lab/">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" href="/assets/favicon-96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=pages-20270102">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareSourceCode",
+          "@id": "https://zimi.uz/projects/bfs-dfs-lab/#project",
+          "name": "BFS & DFS Lab",
+          "description": "BFS & DFS Lab shows how breadth-first and depth-first search explore the same maze, one step at a time. Free, runs in the browser and works offline.",
+          "url": "https://zimi.uz/projects/bfs-dfs-lab/",
+          "codeRepository": "https://github.com/zimiDev/bfs_and_dfs_visualization",
+          "programmingLanguage": [
+            "JavaScript"
+          ],
+          "image": "https://zimi.uz/assets/projects/bfs.jpg",
+          "author": {
+            "@type": "Person",
+            "@id": "https://zimi.uz/#person",
+            "name": "Azimjon Yusupov",
+            "url": "https://zimi.uz/"
+          },
+          "license": "https://opensource.org/license/mit"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "ZimiDev",
+              "item": "https://zimi.uz/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "BFS & DFS Lab"
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="page-header container">
+    <a class="brand" href="/" aria-label="ZimiDev home">ZimiDev</a>
+    <nav aria-label="Main navigation"><a href="/#work">All projects</a><a href="/#about">About me</a><a href="/#contact">Contact</a></nav>
+  </header>
+  <main id="main" class="project-page container" tabindex="-1">
+    <div class="project-intro">
+      <div>
+        <p class="project-type">Algorithms</p>
+        <h1>BFS &amp; DFS Lab</h1>
+        <p class="lead">Shows breadth-first and depth-first search on the same maze, one step at a time.</p>
+        <dl class="page-facts"><div><dt>My role</dt><dd>Author</dd></div><div><dt>Started</dt><dd>October 2026</dd></div></dl>
+        <div class="page-actions"><a class="btn btn-primary" href="https://zimidev.github.io/bfs_and_dfs_visualization/">Open the live demo</a><a class="btn btn-outline" href="https://github.com/zimiDev/bfs_and_dfs_visualization">Source code</a></div>
+      </div>
+      <img src="/assets/projects/bfs.jpg?v=3" width="1000" height="750" alt="One maze searched two ways: breadth-first search finds a 2-move route, depth-first search finds a 10-move route." fetchpriority="high">
+    </div>
+    <div class="project-text">
+      <section>
+        <h2>BFS and DFS on the same maze</h2>
+        <p>Breadth-first search (BFS) looks at every nearby cell before it goes further, so on a grid like this it always finds a shortest route. Depth-first search (DFS) follows one path as far as it can and only then turns back, so its route can be much longer.</p>
+        <p>In the preset called “DFS takes a detour”, BFS reaches the goal in 2 moves and DFS in 10.</p>
+      </section>
+      <section>
+        <h2>What you can do</h2>
+        <ul>
+          <li>Play the search forward and backward, one step at a time.</li>
+          <li>Watch the queue, the stack and the visited cells change.</li>
+          <li>Draw your own walls, move the start and the goal, or generate a random maze.</li>
+          <li>Test yourself by guessing which cell comes next.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>How it is built</h2>
+        <p>Plain HTML, CSS and JavaScript with no libraries. The two searches are separate functions with their own tests. The visualizer and the game read the same step log, so what you see is what the algorithm did.</p>
+      </section>
+      <section>
+        <h2>One difference in the code</h2>
+        <p>Both searches keep a list of cells to visit. BFS takes the oldest one, as in a queue. DFS takes the newest one, as in a stack.</p>
+      </section>
+      <section>
+        <h2>Built with</h2>
+        <ul class="tech-list"><li>JavaScript</li><li>Graph search</li><li>No dependencies</li></ul>
+      </section>
+    </div>
+    <nav class="page-next" aria-label="More projects"><a class="text-link" href="/projects/bird-vs-forest/">Next project: Bird vs Forest</a><a class="text-link" href="/#work">All projects</a></nav>
+  </main>
+  <footer class="container footer"><a class="brand" href="/">ZimiDev</a><p>Built by <a class="text-link" href="/">Azimjon Yusupov</a>, Software &amp; AI Engineer in Tashkent</p></footer>
+</body>
+</html>

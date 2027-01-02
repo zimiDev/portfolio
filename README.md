@@ -30,6 +30,7 @@ This repository is the source of **[zimi.uz](https://zimi.uz/)**, my personal en
 | **Experience** | Kingdom LMS & ERP and Upward, as summarized in the public CV |
 | **Stats** | Live GitHub statistics and dated LeetCode and LinkedIn snapshots |
 | **Projects** | Seven public projects, filterable by AI / ML and Software, with demos and source links |
+| **Project pages** | What each project does, how it is built and where it falls short |
 | **Skills** | Tools and technologies I work with |
 | **About** | Education and engineering milestones, 2023–2026 |
 | **Contact** | Email and social links |
@@ -71,6 +72,8 @@ Then open **http://localhost:8000**.
 ```
 portfolio/
 ├── index.html          page markup
+├── projects/           one page per project
+├── 404.html            page for unknown addresses
 ├── styles.css          design tokens, layout and scroll scenes
 ├── script.js           navigation, filters, WebGL scene, GitHub and LeetCode statistics
 ├── assets/             images and illustrations
