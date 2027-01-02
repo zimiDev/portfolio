@@ -220,6 +220,15 @@ syncNavigation();
       if (depth && rnd() < .4) return [...line(at(depth, i), at(depth - 1, i >> 1), rnd()), 0];
       return [...ball(at(depth, i), .075), i === 0 ? 1 : 0];
     },
+    snap() {
+      const r = rnd();
+      if (r < .58) {
+        const [x, y, z] = box(-.85, -.58, 1.05, 1.16, 0);
+        return [x + jit(.025), y + jit(.025), z + jit(.035), 0];
+      }
+      const t = rnd();
+      return [.15 + t * .95 + jit(.08), jit(.3 + t * 1.15), jit(.15 + t * .5), 1];
+    },
     classify() {
       const r = rnd();
       if (r < .14) { const t = rnd() * 1.7 - .85; return [t * .45 + jit(.012), t, jit(.5), 0]; }
