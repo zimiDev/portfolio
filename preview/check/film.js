@@ -20,6 +20,7 @@
       // Files are kept as they came; only the frames near the current one are held decoded.
       this.files = new Array(this.n); this.shots = new Map(); this.busy = new Set();
       this.at = 0; this.way = 1; this.pos = -1; this.drawn = '';
+      this.top = +act.dataset.top || 1;        // where the object begins in the first frame, from the top
     }
     coarse(i) { return i % 12 === 0 || i === this.n - 1; }
     async load() {
@@ -74,6 +75,13 @@
       canvas.style.visibility = over || !this.drawn ? 'hidden' : 'visible';
       this.still.style.visibility = over || this.drawn ? 'hidden' : 'visible';
       fade(intro, 1 - clamp((p - .015) / .075), -p * 420);
+      // On a short screen the object starts lower, clear of the text, and rises to its place as the text leaves.
+      let down = 0;
+      if (p < .2) {
+        const h = canvas.offsetHeight, fh = Math.max(h, canvas.offsetWidth * 16 / 9), one = canvas.offsetWidth === stage.offsetWidth;
+        down = one ? Math.max(0, intro.offsetHeight + 12 - (h - fh) / 2 - this.top * fh) * (1 - ease(p / .2)) : 0;
+      }
+      canvas.style.transform = this.still.style.transform = down ? `translateY(${down.toFixed(1)}px)` : '';
       const s = ease(clamp((p - .885) / .085));
       fade(say, s, (1 - s) * 26);
       // The app's picture starts exactly over the last frame and settles at its own place.

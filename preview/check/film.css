@@ -39,7 +39,7 @@ html:not(.cine) .title{display:none}
   .cine .stage .still,.cine .stage canvas{left:auto;right:max(24px,calc(50% - 560px));width:min(56.25svh,48vw);
     -webkit-mask-image:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask-image:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000)}
   .cine .stage .app{left:auto;right:max(60px,calc(50% - 470px));top:96px;height:calc(100svh - 150px);max-height:760px;margin:0}
-  .cine .intro,.cine .say{top:0;padding-top:0;display:flex;flex-direction:column;justify-content:center;height:100svh;padding-right:54%}
+  .cine .intro,.cine .say{top:0;padding-top:0;display:flex;flex-direction:column;justify-content:center;height:100svh;padding-right:min(54vw,640px)}
   .cine .low .app{width:min(46vw,560px);max-width:none;top:auto;bottom:auto;top:calc(50svh - 190px)}
   .title{font-size:clamp(42px,4.4vw,60px)}
   .piece .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:40px}
