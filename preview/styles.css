@@ -1,10 +1,5 @@
 @font-face{font-family:"Instrument Sans";src:url(instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{
-  color-scheme:light;
-  --bg:#fff;--ink:#141414;--soft:#62626a;--line:#dedee2;--accent:#b80f2e;--button:#c01033;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b0d10;--ink:#f4f4f5;--soft:#a2a2aa;--line:#2b2b2f;--accent:#ff6577}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0b0d10;--ink:#f4f4f5;--soft:#a2a2aa;--line:#2b2b2f;--accent:#ff6577}
+:root{color-scheme:dark;--bg:#000;--ink:#f5f5f7;--soft:#a1a1a8;--line:#29292c;--accent:#ff7a1f;--button:#ff6d0a}
 .nb{white-space:nowrap}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
@@ -24,7 +19,7 @@ h3{font-size:21px;line-height:1.3;letter-spacing:-.01em}
 .skip{position:absolute;left:-999px;top:8px;background:var(--bg);padding:8px 14px;z-index:9}
 .skip:focus{left:12px}
 
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:5;height:56px;margin-bottom:-56px;background:linear-gradient(#000 30%,#0000)}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
 .bar a{color:var(--soft);font-size:15px;line-height:44px}
 .bar a:hover{color:var(--ink);text-decoration:none}
@@ -32,23 +27,15 @@ h3{font-size:21px;line-height:1.3;letter-spacing:-.01em}
 .bar nav{white-space:nowrap;flex:none}
 .bar nav a{margin-left:28px}
 
-.hero{padding-top:68px;padding-bottom:60px}
-.hero h1 span{display:block;color:var(--soft)}
+h1 span{display:block;color:var(--soft)}
 .lead{font-size:clamp(19px,1.7vw,22px);line-height:1.45;max-width:40em}
-.hero .lead{margin-top:26px}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;margin-top:30px}
 .acts a{font-size:17px;line-height:44px;font-weight:500}
-.acts .btn{background:var(--button);color:#fff;padding:0 24px;border-radius:22px}
-.acts .btn:hover{background:#a00c29;text-decoration:none}
+.acts .btn{background:var(--button);color:#0b0500;font-weight:600;padding:0 24px;border-radius:22px}
+.acts .btn:hover{background:#ff8a3a;text-decoration:none}
 
-.stage{background:#0b0d10;color:#f4f4f5;padding-top:48px;overflow:hidden}
-.stage .soft{color:#a6a6ae}
-.stage a{color:#ff6577}
-.stage .acts .btn{color:#fff}
-.stage .acts{margin-top:10px}
-.stage .lead{margin-top:10px;max-width:none;color:#c9c9cf}
-.stage picture{display:block;margin-top:28px}
-.stage img{width:100%}
+.shot{display:block;margin-top:8px}
+.shot img{width:100%;border-radius:14px}
 
 .small{font-size:14px;line-height:1.5}
 
@@ -79,11 +66,8 @@ footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-top:20px;padding-bottom:28px;color:var(--soft);font-size:14px}
 
 .back{display:inline-block;font-size:15px;line-height:44px;margin-top:28px}
-.intro{padding-top:20px;padding-bottom:56px}
-.intro .lead{margin-top:18px}
-.stage.flush{padding-top:48px}
-.stage.flush picture{margin-top:0}
-.cap{background:#0b0d10;color:#a6a6ae;font-size:14px}
+.head{padding-top:76px;padding-bottom:56px}
+.head .lead{margin-top:18px}
 .cols{padding-top:24px}
 .cols>section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:10px 40px;padding-top:56px}
 .cols h2{font-size:24px;letter-spacing:-.015em;line-height:1.3}
@@ -97,7 +81,6 @@ tbody th{color:var(--soft)}
 .next a{line-height:44px;font-weight:500}
 
 @media (max-width:860px){
-  .hero{padding-top:56px;padding-bottom:52px}
   .part,.about,.contact{padding-top:88px}
   .about{grid-template-columns:minmax(0,1fr);gap:40px}
   .rows>li,.rows.two>li{grid-template-columns:minmax(0,1fr);gap:4px}
@@ -110,10 +93,7 @@ tbody th{color:var(--soft)}
   th,td{padding-right:10px}
   .wide{display:none}
   .bar nav a{margin-left:20px}
-  .stage{padding-top:48px}
-  .stage picture{margin-top:30px;margin-left:-20px;margin-right:-20px}
-  .stage.flush{padding-top:0}
-  .intro{padding-top:8px;padding-bottom:40px}
+  .head{padding-top:64px;padding-bottom:40px}
   .contact{padding-bottom:64px}
   .next{padding-top:64px;padding-bottom:64px}
 }
