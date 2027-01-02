@@ -39,8 +39,8 @@ This repository is the source of **[zimi.uz](https://zimi.uz/)**, my personal en
 | Project | Description | Links |
 |---------|-------------|-------|
 | **YOLO Webcam** | Real-time object detection in the browser with Fast and Full modes | [Demo](https://zimidev.github.io/yolo-webcam/) · [Code](https://github.com/zimiDev/yolo-webcam) |
-| **SociMorrow** | Native Decision Lab for repeatable synthetic-agent strategy comparisons; no real-world forecasts | [No-key browser demo](https://zimidev.github.io/socimorrow/) · [v1 release](https://github.com/zimiDev/socimorrow/releases/tag/v1.0.0) · [Code](https://github.com/zimiDev/socimorrow) |
-| **UZEX AI** | Evidence-backed natural-language analytics with read-only DuckDB SQL | [Code](https://github.com/zimiDev/uzex-ai) |
+| **SociMorrow** | Decision Lab for repeatable synthetic-agent strategy comparisons, started as a fork of MiroFish; no real-world forecasts | [No-key browser demo](https://zimidev.github.io/socimorrow/) · [v1 release](https://github.com/zimiDev/socimorrow/releases/tag/v1.0.0) · [Code](https://github.com/zimiDev/socimorrow) |
+| **UZEX AI** | Team project for the UZEX AI Hackathon 2026: natural-language analytics with read-only DuckDB SQL | [Code](https://github.com/zimiDev/uzex-ai) |
 | **Inference Gateway** | Bounded concurrency, provider adapters, deadlines and local benchmarks | [Code](https://github.com/zimiDev/inference-gateway) |
 | **ZIMI Studio** | Local video studio with a browser timeline and optional Claude Code editor agents | [Code](https://github.com/zimiDev/zimi-studio) |
 | **BFS & DFS Lab** | Interactive graph traversal maze with playback and exercises | [Demo](https://zimidev.github.io/bfs_and_dfs_visualization/) · [Code](https://github.com/zimiDev/bfs_and_dfs_visualization) |
