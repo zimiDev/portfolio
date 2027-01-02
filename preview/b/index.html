@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Azimjon Yusupov, Software &amp; AI Engineer</title>
+<link rel="stylesheet" href="cases-b1.css">
+</head>
+<body>
+<a class="skip" href="#cases">Skip to case studies</a>
+<div class="w">
+<header>
+  <div class="who"><h1>Azimjon Yusupov</h1><p>Software &amp; AI Engineer, Tashkent</p></div>
+  <nav aria-label="Main"><a href="#cases">Case studies</a><a href="#experience">Experience</a><a href="mailto:zimidevs@gmail.com">Email</a><a class="btn" href="https://zimi.uz/cv/Azimjon_Yusupov_ML_AI_Engineer_CV.pdf">Download CV</a></nav>
+</header>
+
+<section class="intro">
+  <p class="say">I build business software and applied AI systems, from the database to the release. At the moment I am moving an education center’s daily records into one system.</p>
+  <dl>
+    <div><dt>Now</dt><dd>Kingdom Educational Center, business process automation</dd></div>
+    <div><dt>Works with</dt><dd>Python, FastAPI, PostgreSQL, React, Docker</dd></div>
+    <div><dt>Open source</dt><dd>10 pull requests merged into 9 projects</dd></div>
+    <div><dt>Studies</dt><dd>AI Solutions and Applications, PDP University</dd></div>
+    <div><dt>Contact</dt><dd><a href="mailto:zimidevs@gmail.com">zimidevs@gmail.com</a>, <a href="https://t.me/zimidev">Telegram</a>, <a href="https://linkedin.com/in/zimidev">LinkedIn</a>, <a href="https://github.com/zimiDev">GitHub</a></dd></div>
+  </dl>
+</section>
+</div>
+
+<main id="cases">
+<article class="case first"><div class="w">
+  <header><p class="c">Kingdom Educational Center</p><h2>Six kinds of records, one system</h2><p class="r">Business process automation. Since November 2026.</p></header>
+  <div class="body">
+    <div><h3>Problem</h3><p>Student records, timetables, attendance and payments were kept in Google Sheets and on paper.</p></div>
+    <div><h3>What I built</h3><p>A system for student records, enrollment, timetables, attendance, payments and reports. Each of seven staff roles opens only what it needs, and the server enforces it.</p></div>
+    <div><h3>How it is released</h3><p>Automated tests must pass and the database is backed up before every deployment.</p></div>
+  </div>
+  <figure class="move" aria-label="What moved">
+    <table><thead><tr><th scope="col">Record</th><th scope="col">Before</th><th scope="col">Now</th></tr></thead><tbody>
+      <tr><th scope="row">Students</th><td rowspan="6">Google Sheets and&nbsp;paper</td><td rowspan="6"><b>One system</b><br>with access by&nbsp;role</td></tr>
+      <tr><th scope="row">Enrollment</th></tr><tr><th scope="row">Timetables</th></tr><tr><th scope="row">Attendance</th></tr><tr><th scope="row">Payments</th></tr><tr><th scope="row">Reports</th></tr></tbody></table>
+    <dl><div><dd>54</dd><dt>database tables</dt></div><div><dd>140+</dd><dt>REST endpoints</dt></div><div><dd>580+</dd><dt>automated tests</dt></div></dl>
+    <figcaption>Counted in the private repository on 2 January 2027. Built with FastAPI, PostgreSQL, React and Docker. <a href="https://github.com/zimiDev/zimiDev/blob/main/docs/education-management-case-study.md">Public case study with mock data</a></figcaption>
+  </figure>
+</div></article>
+
+<article class="case"><div class="w">
+  <header><p class="c">Inference Gateway</p><h2>Keeping an AI model answering when too many people ask</h2><p class="r">Author. Since December 2026. <a href="https://github.com/zimiDev/inference-gateway">Source code</a></p></header>
+  <div class="body">
+    <div><h3>Problem</h3><p>An AI model can answer only a few requests at once. Without a limit, a busy moment makes every request slow and some of them hang.</p></div>
+    <div><h3>What I built</h3><p>A gateway that limits how many requests run and how many wait. When the line is full it says so at once, with HTTP 429, instead of letting the request hang.</p></div>
+    <div><h3>Limits</h3><p>A local project. The model in these tests was a fixed-delay stand-in, so the numbers describe the queue, not AI speed.</p></div>
+  </div>
+  <figure class="chart">
+    <div class="row"><p><b>Burst</b> 1,000 requests</p><div class="barx"><span class="o" style="flex:339">339 answered</span><span class="n" style="flex:661">661 told to try later</span></div></div>
+    <div class="row"><p><b>Normal load</b> 900 requests</p><div class="barx" style="width:90%"><span class="o" style="flex:1">900 answered</span></div></div>
+    <figcaption>No connection was dropped in either test. Measured locally on 29 December 2026. <a href="https://github.com/zimiDev/inference-gateway/blob/main/docs/load-matrix-2026-12-29.json">Raw results</a></figcaption>
+  </figure>
+</div></article>
+
+<article class="case"><div class="w">
+  <header><p class="c">AI Decision Lab</p><h2>Comparing plans before choosing one</h2><p class="r">Author of the engine and the Decision Lab. Since December 2026. <a href="https://zimidev.github.io/socimorrow/">Live demo</a> <a href="https://github.com/zimiDev/socimorrow">Source code</a></p></header>
+  <div class="body">
+    <div><h3>Problem</h3><p>One simulated run can look convincing by luck. To compare three ways to present a price, you need to see how much the results vary.</p></div>
+    <div><h3>What I built</h3><p>A lab that runs each plan many times on a simulated population, ranks the plans and shows how stable the ranking is. It works offline by default.</p></div>
+    <div><h3>Limits</h3><p>It is not a forecast of real people. It began as a fork of MiroFish; the native engine and the Decision Lab are my additions.</p></div>
+  </div>
+  <figure><picture><source media="(max-width:760px)" srcset="../pic/lab-small-3.webp" width="1068" height="1074"><img src="../pic/lab-wide-3.webp" width="1220" height="592" alt="Ranking of three pricing strategies and a table of their trade-offs." loading="lazy"></picture><figcaption>The demo comparing three ways to present a price to 200 synthetic people.</figcaption></figure>
+</div></article>
+
+<article class="case"><div class="w">
+  <header><p class="c">YOLO Webcam</p><h2>Object detection that keeps the video on your device</h2><p class="r">Author. Since December 2026. <a href="https://zimidev.github.io/yolo-webcam/">Live demo</a> <a href="https://github.com/zimiDev/yolo-webcam">Source code</a></p></header>
+  <div class="body">
+    <div><h3>Goal</h3><p>Find and name objects through a camera with nothing to install and no video sent to a server.</p></div>
+    <div><h3>What I built</h3><p>A web app that runs the models in the browser with ONNX Runtime Web. In Full mode the large model runs on every sixth frame and the small one on all of them, so detection stays live on an ordinary processor.</p></div>
+    <div><h3>Limits</h3><p>The models come from Ultralytics and I have not measured accuracy. Small, distant and rare objects are often missed.</p></div>
+  </div>
+  <figure><picture><source media="(max-width:760px)" srcset="../pic/yolo-small-3.webp" width="1083" height="1615"><img src="../pic/yolo-wide-3.webp" width="1242" height="811" alt="YOLO Webcam on a street photo: three people and a bus found, with settings and detections beside it." loading="lazy"></picture><figcaption>Fast mode on the sample photo, 80 common objects, about 13 MB to download.</figcaption></figure>
+</div></article>
+
+<section class="w more">
+  <h2>Other projects</h2>
+  <table><tbody>
+    <tr><th scope="row"><a href="https://github.com/zimiDev/vidrok">VIDROK</a></th><td>Turns raw footage or a few lines of text into a short vertical video, on your own computer. In development.</td><td>Python, FFmpeg</td></tr>
+    <tr><th scope="row"><a href="https://github.com/zimiDev/uzex-ai">UZEX AI</a></th><td>Answers questions about commodity exchange deals in Uzbek and Russian and shows the rows behind each answer. Hackathon team of three; I maintain the repository.</td><td>FastAPI, DuckDB, Gemini</td></tr>
+    <tr><th scope="row"><a href="https://zimidev.github.io/bfs_and_dfs_visualization/">BFS &amp; DFS Lab</a></th><td>Shows breadth-first and depth-first search on the same maze, one step at a time.</td><td>JavaScript</td></tr>
+    <tr><th scope="row"><a href="https://github.com/zimiDev/bird-vs-forest">Bird vs Forest</a></th><td>Classifies a photo as bird or forest. A study in transfer learning, with its failures documented.</td><td>PyTorch, fastai</td></tr>
+    <tr><th scope="row"><a href="https://github.com/zimiDev/snapdesk">SnapDesk</a></th><td>Snap your fingers to hide your desktop windows, then snap again to restore them.</td><td>Python, OpenGL</td></tr>
+  </tbody></table>
+</section>
+
+<section class="w more" id="experience">
+  <h2>Experience and education</h2>
+  <table><tbody>
+    <tr><th scope="row">Kingdom Educational Center</th><td>Business process automation: student records, enrollment, timetables, attendance, payments and reports. I also developed websites for two translation agencies, Lingvex and Bold Steps.</td><td>Nov 2026 to present</td></tr>
+    <tr><th scope="row">Open source</th><td>Ten pull requests merged into nine projects, among them <a href="https://github.com/YuSabo90002/typsphinx/pull/280">Typsphinx</a>, <a href="https://github.com/AtsukiMC/WinHarbor/pull/40">WinHarbor</a> and <a href="https://github.com/ppsudipta/HTTP-Release-Gate/pull/18">HTTP Release Gate</a>.</td><td>Dec 2026</td></tr>
+    <tr><th scope="row">Upward</th><td>Recommends vacancies to job seekers. I built the FastAPI backend, connected HH.uz listings and used the Gemini API to match vacancies with profiles.</td><td>Team project</td></tr>
+    <tr><th scope="row">PDP University</th><td>AI Solutions and Applications, on a grant.</td><td>Expected 2029</td></tr>
+    <tr><th scope="row">Courses</th><td>Express Algorithm at 42.uz. Introduction to Responsible AI, Google Cloud. C++ at PDP Academy.</td><td>2025 to 2026</td></tr>
+  </tbody></table>
+</section>
+</main>
+<footer><div class="w"><p>Write to me about software, applied AI or open source.</p><a class="mail" href="mailto:zimidevs@gmail.com">zimidevs@gmail.com</a><p class="ln"><a href="https://zimi.uz/cv/Azimjon_Yusupov_ML_AI_Engineer_CV.pdf">Download CV</a><a href="https://t.me/zimidev">Telegram</a><a href="https://linkedin.com/in/zimidev">LinkedIn</a><a href="https://github.com/zimiDev">GitHub</a></p></div></footer>
+</body>
+</html>
