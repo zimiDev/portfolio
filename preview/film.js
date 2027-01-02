@@ -7,6 +7,8 @@
     balls: [[654, 743], [.5, .787], 1.3],
     film: [[640, 400], [.5, .5], 1.16],
   };
+  // On a phone the picture closes in on its telling part: x, y, width, height in the picture.
+  const part = { cam: [231, 197, 500, 445], balls: [143, 90, 1000, 690], film: [0, 250, 760, 550] };
   // An object whose frames are not ready yet: one still, and the point the view moves in on.
   const focus = { cam: [.37, .42], balls: [.5, .62], film: [.67, .45] };
   const PLAY = .74, SWAP = .80, LAND = .90;
@@ -84,14 +86,17 @@
     const [[px, py], [qx, qy], k] = meet[a.key];
     const t = ease(clamp((a.pos - SWAP + .02) / (LAND - SWAP)));
     // beside the text on wide screens, above it on small ones
-    const left = narrow.matches ? w * .03 : a.say.getBoundingClientRect().right - a.view.getBoundingClientRect().left + 48, room = w - left - (narrow.matches ? w * .03 : 32);
-    const s1 = Math.min(room, h * 1.3) / 1280, s0 = a.still ? s1 * .94 : k * fw / 1280, s = s0 * Math.pow(s1 / s0, t);
-    const x1 = left + (room - 1280 * s) / 2, y1 = (h - 800 * s) / 2 + (narrow.matches ? 0 : 28);
+    const thin = narrow.matches, pad = thin ? w * .03 : 32;
+    const left = thin ? pad : a.say.getBoundingClientRect().right - a.view.getBoundingClientRect().left + 48, room = w - left - pad;
+    const [cx, cy, cw, ch] = thin ? part[a.key] : [0, 0, 1280, 800];
+    const s1 = Math.min(room / cw, h * (thin ? .96 : .8) / ch), s0 = a.still ? s1 * .94 : k * fw / 1280, s = s0 * Math.pow(s1 / s0, t);
+    const x1 = left + (room - cw * s) / 2 - cx * s, y1 = (h - ch * s) / 2 - cy * s + (thin ? 0 : 28);
     const x0 = a.still ? x1 : (w - fw) / 2 + qx * fw - px * s, y0 = a.still ? y1 : (h - fh) / 2 + qy * fh - py * s;
-    a.app.style.transform = `translate(${(x0 + (x1 - x0) * t).toFixed(1)}px,${(y0 + (y1 - y0) * t).toFixed(1)}px) scale(${(1280 * s / w).toFixed(4)})`;
+    const c = a.still ? 1 : t, zoom = 1280 * s / w, cut = (v, of) => `${(c * v / of * 100).toFixed(2)}%`;
+    a.app.style.transform = `translate(${(x0 + (x1 - x0) * t).toFixed(1)}px,${(y0 + (y1 - y0) * t).toFixed(1)}px) scale(${zoom.toFixed(4)})`;
+    a.app.style.clipPath = `inset(${cut(cy, 800)} ${cut(1280 - cx - cw, 1280)} ${cut(800 - cy - ch, 800)} ${cut(cx, 1280)} round ${(10 * t / zoom).toFixed(1)}px)`;
     const o = clamp((a.pos - PLAY) / (SWAP - PLAY));
     a.app.style.opacity = o;
-    a.app.style.borderRadius = `${(10 * t / (1280 * s / w)).toFixed(1)}px`;
     a.canvas.style.opacity = a.pos > SWAP ? 1 - t : 1;
   };
 
@@ -112,7 +117,7 @@
     }
     if (moving) requestAnimationFrame(tick); else on = false;
   };
-  for (const a of acts) { a.canvas.width = a.still ? (small ? 1080 : 1600) : small ? 720 : 1200; a.canvas.height = a.canvas.width * .75; }
+  for (const a of acts) { a.canvas.width = a.still ? (small ? 1080 : 1600) : small ? 800 : 1200; a.canvas.height = a.canvas.width * .75; }
   addEventListener('scroll', wake, { passive: true });
   addEventListener('resize', () => { for (const a of acts) a.drawn = ''; wake(); });
   addEventListener('hashchange', wake);
