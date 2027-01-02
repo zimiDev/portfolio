@@ -61,7 +61,7 @@ syncNavigation();
   const format = n => n.toLocaleString('en-US');
   const put = (id, n) => { el(id).textContent = format(n); };
   const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Tashkent' });
-  const saved = { gh: '29 Dec 2026, 09:54 UZT', lc: '29 Dec 2026, 09:54 UZT' };
+  const saved = Object.fromEntries(['gh', 'lc'].map(key => [key, el(key + '-time').textContent.replace(/^Checked /, '')]));
   const refresh = el('stats-refresh');
   let busy = false, lastAttempt = 0;
   const state = (key, status, tag) => {
@@ -105,22 +105,14 @@ syncNavigation();
     return { nums, totals: complete ? totals : null, ranking: numeric(data.ranking) ? data.ranking : null };
   }
   async function leetcode() {
-    const sources = [
-      ['https://leetcode-api-faisalshohag.vercel.app/zimidev', 'LeetCode Stats API'],
-      ['https://alfa-leetcode-api.onrender.com/zimidev/solved', 'Alfa LeetCode API']
-    ];
-    let result, checked = null, source;
-    for (const [url, label] of sources) {
-      try { result = normalizeLeet(await json(url)); source = label; break; }
-      catch { /* Try the other public provider before falling back. */ }
+    // Same-origin validated data: do not call third-party APIs from visitors' browsers.
+    const data = await json(new URL('data/leetcode.json', document.baseURI).href);
+    if (typeof data.checkedAt !== 'string' || Number.isNaN(Date.parse(data.checkedAt))) {
+      throw new Error('Invalid snapshot time');
     }
-    if (!result) {
-      const data = await json(new URL('data/leetcode.json', document.baseURI).href);
-      if (!data.checkedAt || Number.isNaN(Date.parse(data.checkedAt))) throw new Error('Invalid snapshot time');
-      result = normalizeLeet(data);
-      checked = data.checkedAt;
-      source = 'Repository snapshot';
-    }
+    const result = normalizeLeet(data);
+    const checked = data.checkedAt;
+    const source = 'Repository snapshot';
     const [total, easy, medium, hard] = result.nums;
     const pct = n => total ? 100 * n / total : 0;
     put('lc-total', total);
@@ -143,7 +135,7 @@ syncNavigation();
       saved[key] = dateFormat.format(checked ? new Date(checked) : new Date()) + ' UZT';
       state(key, checked ? 'saved' : 'live', checked ? 'Synced snapshot' : 'Live fetched');
     } catch {
-      state(key, 'error', 'Saved · API unavailable');
+      state(key, 'error', key === 'lc' ? 'Saved · snapshot unavailable' : 'Saved · API unavailable');
     }
   }
   async function load() {

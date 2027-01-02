@@ -28,7 +28,7 @@ This repository is the source of **[zimi.uz](https://zimi.uz/)**, my personal en
 |---------|---------|
 | **Home** | Professional introduction, CV and profile links |
 | **Experience** | Kingdom LMS & ERP and Upward, as summarized in the public CV |
-| **Stats** | Live GitHub and LeetCode statistics, plus a LinkedIn profile snapshot |
+| **Stats** | Live GitHub statistics and dated LeetCode and LinkedIn snapshots |
 | **Projects** | Seven public projects, filterable by AI / ML and Software, with demos and source links |
 | **Skills** | Tools and technologies I work with |
 | **About** | Education and engineering milestones, 2023–2026 |
@@ -54,7 +54,7 @@ This repository is the source of **[zimi.uz](https://zimi.uz/)**, my personal en
 
 - Plain **HTML, CSS and JavaScript**, with no framework or build step
 - **GitHub Pages** hosting with a custom domain (`CNAME`)
-- **GitHub Actions** workflow that refreshes LeetCode stats into `data/leetcode.json`
+- **GitHub Actions** workflow that refreshes LeetCode stats daily into `data/leetcode.json`; visitors read only this validated same-origin snapshot
 
 ## 💻 Run locally
 

@@ -120,6 +120,24 @@ async function test(width) {
     const navigation = await command('Page.navigate', { url }, session);
     if (navigation.errorText) throw new Error(navigation.errorText);
     await ready(session);
+    const snapshot = await evaluate(session, `(async () => {
+      const deadline = Date.now() + 5000;
+      while (document.querySelector('#lc-state').textContent === 'Updating…' && Date.now() < deadline) {
+        await new Promise(resolve => setTimeout(resolve, 25));
+      }
+      const data = await (await fetch('data/leetcode.json')).json();
+      const read = id => document.querySelector('#lc-' + id).textContent.replace(/,/g, '');
+      return {
+        valid: document.querySelector('#lc-state').textContent === 'Synced snapshot' &&
+          document.querySelector('#lc-source').textContent === 'Repository snapshot' &&
+          read('total') === String(data.solvedProblem) &&
+          read('easy') === String(data.easySolved) &&
+          read('medium') === String(data.mediumSolved) &&
+          read('hard') === String(data.hardSolved),
+        externalRequests: performance.getEntriesByType('resource').filter(entry =>
+          /leetcode-api|alfa-leetcode/i.test(entry.name)).length,
+      };
+    })()`);
     const imageResults = await evaluate(session, `Promise.race([
       Promise.all([...document.images].map(async image => {
         image.loading = 'eager';
@@ -166,9 +184,10 @@ async function test(width) {
     return {
       width, ...layout, images,
       brokenImages: imageResults.filter(image => !image.loaded).map(image => image.src),
-      filters, filterResults, nav, pageErrors,
+      filters, filterResults, nav, pageErrors, snapshot,
       pass: layout.viewport === width && !layout.overflow &&
-        layout.projects === 7 && images && filters && nav && pageErrors.length === 0,
+        layout.projects === 7 && images && filters && nav && pageErrors.length === 0 &&
+        snapshot.valid && snapshot.externalRequests === 0,
     };
   } finally {
     if (session) errors.delete(session);
