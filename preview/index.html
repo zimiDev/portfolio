@@ -5,18 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>zimi.uz design preview</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="styles.css?v=6b58ebc">
-<link rel="stylesheet" href="film.css?v=85d7f51">
-<script>
-{
-  // The film is an extra. Stills and text remain without script, with reduced motion, on very low screens and on slow or metered lines.
-  const calm = matchMedia('(prefers-reduced-motion: reduce), (max-height: 479px)');
-  const net = navigator.connection || {};
-  const set = () => document.documentElement.classList.toggle('cine', !(calm.matches || net.saveData || /2g|3g/.test(net.effectiveType || '')));
-  set();
-  calm.addEventListener('change', set);
-}
-</script>
+<link rel="stylesheet" href="styles.css?v=3f3b36b">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,46 +15,44 @@
 </div></header>
 
 <main id="main" data-view="home">
-  <section class="act" id="top" data-n="100" data-top=".438" data-dir="seq/cam/" data-frame=".5,.5,.9865" data-app=".5,.5383,.8801" aria-label="Introduction and YOLO Webcam">
-    <span class="land" id="work"></span>
-    <div class="stage">
-      <div class="wrap intro">
-        <h1>Azimjon Yusupov <span>Software &amp; AI Engineer</span></h1>
-        <p class="lead">I build business software and applied AI systems, from the database to the release.</p>
-        <div class="acts"><a class="btn" href="https://zimi.uz/cv/Azimjon_Yusupov_ML_AI_Engineer_CV.pdf">Download CV</a><a href="#contact">Write to me</a></div>
-      </div>
-      <img class="still" src="seq/cam/000.webp" width="720" height="1280" alt="" fetchpriority="high">
-      <canvas width="720" height="1280" aria-hidden="true"></canvas>
-      <img class="app" src="img/app-yolo.webp" width="1151" height="2026" alt="YOLO Webcam on a phone: a street photo with boxes around three people and a bus, each with a name and a confidence score, and the time the detection took.">
-      <div class="wrap say">
-        <h2>YOLO Webcam</h2>
-        <p>Detects and labels objects in a live camera or a photo. It runs in the browser, so no video is uploaded.</p>
-        <div class="acts"><a href="#yolo-webcam">About the project</a><a href="https://zimidev.github.io/yolo-webcam/">Live demo</a></div>
-      </div>
+  <section class="wrap hero" id="top" aria-label="Introduction">
+    <div>
+      <h1>Azimjon Yusupov <span>Software &amp; AI Engineer</span></h1>
+      <p class="lead">I build business software and applied AI systems, from the database to the release.</p>
+      <div class="acts"><a class="btn" href="https://zimi.uz/cv/Azimjon_Yusupov_ML_AI_Engineer_CV.pdf">Download CV</a><a href="#contact">Write to me</a></div>
     </div>
+    <img src="img/camera.webp" width="1080" height="1040" alt="" fetchpriority="high">
   </section>
 
-  <section aria-label="Projects">
-    <article class="piece"><div class="wrap">
-      <img class="still" src="img/balls-s.webp" width="1080" height="1350" alt="Steel, orange and white balls roll down rails and settle into columns, like a bar chart." loading="lazy">
-      <div class="say">
-        <h2>AI Decision Lab</h2>
-        <p>Compares decisions by running them many times on a simulated population.</p>
-        <p class="small">It began as a fork of MiroFish; the native engine and Decision Lab are my additions. The demo is rule-based, not a forecast of real people.</p>
-        <div class="acts"><a href="https://zimidev.github.io/socimorrow/">Live demo</a><a href="https://github.com/zimiDev/socimorrow">Source code</a></div>
-      </div>
-    </div></article>
-    <article class="piece"><div class="wrap">
-      <img class="still" src="img/film-s.webp" width="1080" height="1350" alt="A phone playing a vertical video in front of a strip of film." loading="lazy">
-      <div class="say">
-        <h2>VIDROK</h2>
-        <p>Turns raw footage or a few lines of text into a short vertical video, on your own computer.</p>
-        <p class="small">A local editor with a multi-track timeline, FFmpeg rendering and optional Claude Code agents. Still in development.</p>
-        <div class="acts"><a href="https://github.com/zimiDev/vidrok">Source code</a></div>
-      </div>
-    </div></article>
-
+  <section id="work" aria-label="Projects">
     <div class="wrap">
+      <article class="piece">
+        <div>
+          <h2>YOLO Webcam</h2>
+          <p>Detects and labels objects in a live camera or a photo. It runs in the browser, so no video is uploaded.</p>
+          <div class="acts"><a href="#yolo-webcam">About the project</a><a href="https://zimidev.github.io/yolo-webcam/">Live demo</a></div>
+        </div>
+        <img src="img/app-yolo.webp" width="1151" height="2026" alt="YOLO Webcam on a phone: a street photo with boxes around three people and a bus, each with a name and a confidence score, and the time the detection took." loading="lazy">
+      </article>
+      <article class="piece">
+        <div>
+          <h2>AI Decision Lab</h2>
+          <p>Compares decisions by running them many times on a simulated population.</p>
+          <p class="small">It began as a fork of MiroFish; the native engine and Decision Lab are my additions. The demo is rule-based, not a forecast of real people.</p>
+          <div class="acts"><a href="https://zimidev.github.io/socimorrow/">Live demo</a><a href="https://github.com/zimiDev/socimorrow">Source code</a></div>
+        </div>
+        <img src="img/decision.webp" width="1068" height="1625" alt="AI Decision Lab results: three bar charts with the final spread of opinion, one for each strategy." loading="lazy">
+      </article>
+      <article class="piece across">
+        <div>
+          <h2>VIDROK</h2>
+          <p>Turns raw footage or a few lines of text into a short vertical video, on your own computer.</p>
+          <p class="small">A local editor with a multi-track timeline, FFmpeg rendering and optional Claude Code agents. Still in development.</p>
+          <div class="acts"><a href="https://github.com/zimiDev/vidrok">Source code</a></div>
+        </div>
+        <picture><source media="(max-width:860px)" srcset="img/vidrok-phone.webp" width="480" height="281"><img src="img/vidrok.webp" width="1280" height="544" alt="VIDROK editing a short video: a timeline with clips, captions and audio." loading="lazy"></picture>
+      </article>
+
       <div class="part">
         <h2>More projects</h2>
         <ul class="rows">
@@ -163,6 +150,5 @@
   show();
 }
 </script>
-<script src="film.js?v=cd1f974" defer></script>
 </body>
 </html>
