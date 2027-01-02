@@ -1,118 +1,128 @@
-// The opening scene: rendered frames played by scroll position, both ways, then the project's real screen.
+// Scenes of rendered frames played by scroll position, both ways. Each ends on the project's real screen.
 (() => {
-  const root = document.documentElement, act = document.querySelector('.act');
-  const N = +act.dataset.n, DIR = act.dataset.dir;
-  // Where the photo sits: in the last frame, and in the app's picture (fractions of width and height).
-  const FRAME = { x: .5, y: .5, w: .9865 }, APP = { x: 575.5 / 1151, y: 1090.5 / 2026, w: 1013 / 1151 };
+  const root = document.documentElement, scenes = [];
   const PLAY = .78, SWAP = .815, LAND = .94;
-  const $ = s => act.querySelector(s);
-  const stage = $('.stage'), canvas = $('canvas'), ctx = canvas.getContext('2d', { alpha: false });
-  const app = $('.app'), intro = $('.intro'), say = $('.say'), still = $('.still');
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const ease = x => x * x * (3 - 2 * x);
+  const numbers = t => t.split(',').map(Number);
+  let on = false, last = 0, moved = 0;
+  const wake = () => { if (!on && root.classList.contains('cine')) { on = true; last = 0; requestAnimationFrame(tick); } };
 
-  // Files are kept as they came; only the frames near the current one are held decoded.
-  const files = new Array(N), shots = new Map(), busy = new Set(), KEEP = 26;
-  let started = false, at = 0, way = 1;
-  const wanted = () => {
-    const c = Math.round(at), list = [];
-    for (let d = 0; d <= 12; d++) { list.push(c + d * way); if (d && d < 7) list.push(c - d * way); }
-    return list.filter(i => i >= 0 && i < N && files[i]);
-  };
-  const decode = () => {
-    for (const i of wanted()) {
-      if (busy.size >= 3) return;
-      if (shots.has(i) || busy.has(i)) continue;
-      busy.add(i);
-      createImageBitmap(files[i]).then(b => { shots.set(i, b); tidy(); wake(); }, () => { files[i] = null; }).finally(() => { busy.delete(i); decode(); });
+  class Scene {
+    constructor(act) {
+      const $ = s => act.querySelector(s);
+      this.act = act; this.n = +act.dataset.n; this.dir = act.dataset.dir;
+      // Where the last frame and the app's picture show the same thing: centre x, centre y, width, as fractions.
+      this.inFrame = numbers(act.dataset.frame); this.inApp = numbers(act.dataset.app);
+      this.cover = !('thin' in act.dataset);   // the picture hides the whole frame when it arrives
+      this.stage = $('.stage'); this.canvas = $('canvas'); this.ctx = this.canvas.getContext('2d', { alpha: false });
+      this.app = $('.app'); this.intro = $('.intro'); this.say = $('.say'); this.still = $('.still');
+      // Files are kept as they came; only the frames near the current one are held decoded.
+      this.files = new Array(this.n); this.shots = new Map(); this.busy = new Set();
+      this.at = 0; this.way = 1; this.pos = -1; this.drawn = '';
     }
-  };
-  const tidy = () => {
-    if (shots.size <= KEEP) return;
-    const far = [...shots.keys()].filter(i => i % 12 && i !== N - 1).sort((a, b) => Math.abs(b - at) - Math.abs(a - at));
-    while (shots.size > KEEP && far.length) { const i = far.shift(); shots.get(i).close(); shots.delete(i); }
-  };
-  const load = async () => {
-    if (started) return;
-    started = true;
-    const order = [0];
-    for (const step of [12, 6, 3, 1]) for (let i = 0; i < N; i += step) if (!order.includes(i)) order.push(i);
-    let k = 0;
-    const next = async () => {
-      while (k < order.length) {
-        const i = order[k++];
-        try {
-          const r = await fetch(`${DIR}${String(i).padStart(3, '0')}.webp`);
-          if (r.ok) { files[i] = await r.blob(); if (i % 12 === 0) createImageBitmap(files[i]).then(b => { if (shots.has(i)) b.close(); else shots.set(i, b); wake(); }); decode(); }
-        } catch {}
+    coarse(i) { return i % 12 === 0 || i === this.n - 1; }
+    async load() {
+      if (this.started) return;
+      this.started = true;
+      const { n } = this, order = [0];
+      for (const step of [12, 6, 3, 1]) for (let i = 0; i < n; i += step) if (!order.includes(i)) order.push(i);
+      let k = 0;
+      const next = async () => {
+        while (k < order.length) {
+          const i = order[k++];
+          try { const r = await fetch(`${this.dir}${String(i).padStart(3, '0')}.webp`); if (r.ok) { this.files[i] = await r.blob(); this.decode(); } } catch {}
+        }
+      };
+      await Promise.all(Array.from({ length: 6 }, next));
+    }
+    decode() {
+      if (!this.near) return;
+      const { at, way, n } = this, c = Math.round(at), list = [c];
+      for (let d = 1; d <= 12; d++) { list.push(c + d * way); if (d < 7) list.push(c - d * way); }
+      for (let i = 0; i < n; i++) if (this.coarse(i)) list.push(i);
+      for (const i of list) {
+        if (this.busy.size >= 3) return;
+        if (!(i >= 0 && i < n) || !this.files[i] || this.shots.has(i) || this.busy.has(i)) continue;
+        this.busy.add(i);
+        createImageBitmap(this.files[i]).then(b => { if (this.near) { this.shots.set(i, b); this.tidy(); wake(); } else b.close(); }, () => { this.files[i] = null; })
+          .finally(() => { this.busy.delete(i); this.decode(); });
       }
-    };
-    await Promise.all(Array.from({ length: 6 }, next));
-  };
-
-  let drawn = '';
-  const draw = f => {
-    const i = Math.min(N - 1, Math.floor(f)), b = f - i;
-    let lo = -1;
-    for (let d = 0; d < N && lo < 0; d++) lo = shots.has(i - d) ? i - d : shots.has(i + d) ? i + d : -1;
-    if (lo < 0) return;
-    // Mostly whole frames, with a short blend between two of them.
-    const mix = lo === i && shots.has(i + 1) ? ease(clamp((b - .2) / .6)) : 0;
-    const id = lo + ':' + mix.toFixed(2);
-    if (id === drawn) return;
-    drawn = id;
-    ctx.globalAlpha = 1;
-    ctx.drawImage(shots.get(mix === 1 ? i + 1 : lo), 0, 0);
-    if (mix > 0 && mix < 1) { ctx.globalAlpha = mix; ctx.drawImage(shots.get(i + 1), 0, 0); }
-  };
-
-  const fade = (el, o, y) => { el.style.opacity = o.toFixed(3); el.style.transform = `translateY(${y.toFixed(1)}px)`; el.style.pointerEvents = o > .5 ? 'auto' : 'none'; };
-  const paint = p => {
-    const over = p >= SWAP;
-    at = clamp(p / PLAY) * (N - 1);
-    if (!over) draw(at);
-    canvas.style.visibility = over ? 'hidden' : 'visible';
-    fade(intro, 1 - clamp((p - .015) / .075), -p * 420);
-    const s = ease(clamp((p - .885) / .085));
-    fade(say, s, (1 - s) * 26);
-    // The app's picture starts with its photo exactly over the last frame and settles at its own place.
-    const o = clamp((p - PLAY) / (SWAP - PLAY));
-    app.style.opacity = o;
-    if (o) {
-      const c = canvas.getBoundingClientRect(), g = stage.getBoundingClientRect();
-      const fw = Math.max(c.width, c.height * 9 / 16), fh = fw * 16 / 9;
-      const w = app.offsetWidth, h = app.offsetHeight, k = FRAME.w * fw / (APP.w * w);
-      const x = c.left - g.left + (c.width - fw) / 2 + FRAME.x * fw - APP.x * w * k, y = c.top - g.top + (c.height - fh) / 2 + FRAME.y * fh - APP.y * h * k;
-      const t = ease(clamp((p - SWAP) / (LAND - SWAP))), z = Math.pow(k, 1 - t), m = k === 1 ? t : (k - z) / (k - 1);
+    }
+    tidy() {
+      const far = [...this.shots.keys()].filter(i => !this.coarse(i)).sort((a, b) => Math.abs(b - this.at) - Math.abs(a - this.at));
+      while (far.length > 20) { const i = far.shift(); this.shots.get(i).close(); this.shots.delete(i); }
+    }
+    leave() { this.near = false; for (const b of this.shots.values()) b.close(); this.shots.clear(); }
+    draw(f) {
+      const { shots, ctx, n } = this, i = Math.min(n - 1, Math.floor(f)), b = f - i;
+      let lo = -1;
+      for (let d = 0; d < n && lo < 0; d++) lo = shots.has(i - d) ? i - d : shots.has(i + d) ? i + d : -1;
+      if (lo < 0) return;
+      // Mostly whole frames, with a short blend between two of them.
+      const mix = lo === i && shots.has(i + 1) ? ease(clamp((b - .2) / .6)) : 0, id = lo + ':' + mix.toFixed(2);
+      if (id === this.drawn) return;
+      if (!this.drawn) this.still.style.visibility = 'hidden';
+      this.drawn = id;
+      ctx.globalAlpha = 1;
+      ctx.drawImage(shots.get(mix === 1 ? i + 1 : lo), 0, 0);
+      if (mix > 0 && mix < 1) { ctx.globalAlpha = mix; ctx.drawImage(shots.get(i + 1), 0, 0); }
+    }
+    paint(p) {
+      const { canvas, stage, app, intro, say } = this, over = p >= SWAP;
+      this.at = clamp(p / PLAY) * (this.n - 1);
+      if (!over) this.draw(this.at);
+      canvas.style.visibility = over ? 'hidden' : 'visible';
+      fade(intro, 1 - clamp((p - .015) / .075), -p * 420);
+      const s = ease(clamp((p - .885) / .085));
+      fade(say, s, (1 - s) * 26);
+      // The app's picture starts exactly over the last frame and settles at its own place.
+      const o = clamp((p - PLAY) / (SWAP - PLAY));
+      app.style.opacity = o;
+      if (!this.cover) canvas.style.opacity = 1 - o;
+      if (!o) return;
+      const c = canvas.getBoundingClientRect(), g = stage.getBoundingClientRect(), [fx, fy, fk] = this.inFrame, [ax, ay, ak] = this.inApp;
+      const fw = Math.max(c.width, c.height * 9 / 16), fh = fw * 16 / 9, w = app.offsetWidth, h = app.offsetHeight, k = fk * fw / (ak * w);
+      const x = c.left - g.left + (c.width - fw) / 2 + fx * fw - ax * w * k, y = c.top - g.top + (c.height - fh) / 2 + fy * fh - ay * h * k;
+      const t = ease(clamp((p - SWAP) / (LAND - SWAP))), z = Math.pow(k, 1 - t), m = Math.abs(k - 1) < .01 ? t : (k - z) / (k - 1);
       app.style.transform = `translate(${((x - app.offsetLeft) * (1 - m)).toFixed(2)}px,${((y - app.offsetTop) * (1 - m)).toFixed(2)}px) scale(${z.toFixed(4)})`;
       app.style.borderRadius = `${(26 * m).toFixed(1)}px`;
     }
-  };
+    tick(dt, rest) {
+      const r = this.act.getBoundingClientRect(), H = this.stage.offsetHeight;
+      if (!H) return false;
+      const near = r.top < H * 1.5 && r.bottom > -H * .5;
+      if (r.top < H * 2.5 && r.bottom > -H) this.load();
+      if (near !== !!this.near) { if (near) this.near = true; else this.leave(); }
+      let goal = clamp(-r.top / (r.height - H));
+      if (r.top > H || r.bottom < 0) { this.pos = goal; this.drawn &&= ' '; if (near) { this.at = clamp(goal / PLAY) * (this.n - 1); this.decode(); this.paint(goal); } return false; }
+      // At rest a scene stands on a whole frame, so that it is sharp.
+      if (rest && goal < PLAY) goal = Math.round(goal / PLAY * (this.n - 1)) / (this.n - 1) * PLAY;
+      const d = goal - this.pos;
+      if (this.pos < 0 || Math.abs(d) < .0002) this.pos = goal;
+      else { this.way = d > 0 ? 1 : -1; this.pos += clamp(d * (1 - Math.exp(-dt / 110)), -dt / 1100, dt / 1100); }
+      this.paint(this.pos); this.decode();
+      return this.pos !== goal;
+    }
+  }
+  const fade = (el, o, y) => { el.style.opacity = o.toFixed(3); el.style.transform = `translateY(${y.toFixed(1)}px)`; el.style.pointerEvents = o > .5 ? 'auto' : 'none'; };
 
-  let pos = -1, on = false, last = 0, moved = 0;
-  const wake = () => { if (!on && root.classList.contains('cine')) { on = true; last = performance.now(); requestAnimationFrame(tick); } };
   const tick = now => {
-    const dt = Math.min(50, now - last); last = now;
-    const r = act.getBoundingClientRect(), H = stage.offsetHeight;
-    if (!H) { on = false; return; }
-    if (r.top < H * 2 && r.bottom > -H) load();
-    let goal = clamp(-r.top / (r.height - H));
-    // At rest the scene stands on a whole frame, so that it is sharp.
-    const rest = now - moved > 140;
-    if (rest && goal < PLAY) goal = Math.round(goal / PLAY * (N - 1)) / (N - 1) * PLAY;
-    const d = goal - pos;
-    if (pos < 0 || Math.abs(d) < .0002) pos = goal;
-    else { way = d > 0 ? 1 : -1; pos += clamp(d * (1 - Math.exp(-dt / 110)), -dt / 1100, dt / 1100); }
-    paint(pos); decode();
-    if (pos !== goal || !rest) requestAnimationFrame(tick); else on = false;
+    const dt = last ? clamp(now - last, 0, 50) : 16, rest = now - moved > 140; last = now;
+    let more = !rest;
+    for (const s of scenes) more = s.tick(dt, rest) || more;
+    if (more) requestAnimationFrame(tick); else on = false;
   };
+  for (const act of document.querySelectorAll('.act')) {
+    const s = new Scene(act);
+    scenes.push(s);
+    // Keyboard: a link brings its part of the scene into view.
+    s.say.addEventListener('focusin', () => { if (root.classList.contains('cine') && s.pos < .9) act.querySelector('.land').scrollIntoView(); });
+    s.intro.addEventListener('focusin', () => { if (root.classList.contains('cine') && s.pos > .03) act.scrollIntoView(); });
+  }
   addEventListener('scroll', () => { moved = performance.now(); wake(); }, { passive: true });
-  addEventListener('resize', () => { drawn = ''; wake(); });
+  addEventListener('resize', () => { for (const s of scenes) s.drawn &&= ' '; wake(); });
   addEventListener('hashchange', wake);
   new MutationObserver(wake).observe(root, { attributes: true, attributeFilter: ['class'] });
-  // Keyboard: a link of the project brings its part of the scene into view.
-  say.addEventListener('focusin', () => { if (root.classList.contains('cine') && pos < .9) document.getElementById('work').scrollIntoView(); });
-  intro.addEventListener('focusin', () => { if (root.classList.contains('cine') && pos > .03) scrollTo(0, 0); });
-  app.decode?.().catch(() => {});
   wake();
 })();
