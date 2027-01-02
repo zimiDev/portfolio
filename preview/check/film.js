@@ -62,7 +62,6 @@
       // Mostly whole frames, with a short blend between two of them.
       const mix = lo === i && shots.has(i + 1) ? ease(clamp((b - .2) / .6)) : 0, id = lo + ':' + mix.toFixed(2);
       if (id === this.drawn) return;
-      if (!this.drawn) this.still.style.visibility = 'hidden';
       this.drawn = id;
       ctx.globalAlpha = 1;
       ctx.drawImage(shots.get(mix === 1 ? i + 1 : lo), 0, 0);
@@ -72,7 +71,8 @@
       const { canvas, stage, app, intro, say } = this, over = p >= SWAP;
       this.at = clamp(p / PLAY) * (this.n - 1);
       if (!over) this.draw(this.at);
-      canvas.style.visibility = over ? 'hidden' : 'visible';
+      canvas.style.visibility = over || !this.drawn ? 'hidden' : 'visible';
+      this.still.style.visibility = over || this.drawn ? 'hidden' : 'visible';
       fade(intro, 1 - clamp((p - .015) / .075), -p * 420);
       const s = ease(clamp((p - .885) / .085));
       fade(say, s, (1 - s) * 26);
