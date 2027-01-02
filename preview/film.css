@@ -15,16 +15,17 @@
 .cine .act{height:430svh;padding:0}
 .cine .act[data-still]{height:320svh}
 .cine .stage{position:sticky;top:0;height:100svh;overflow:clip}
-.cine .view{position:absolute;top:0;bottom:0;right:max(0px,calc(50% - 760px));width:min(133.34svh,100%);overflow:hidden;
+.cine .view{position:absolute;top:0;bottom:0;right:max(0px,calc(50% - 760px));width:min(133.34svh,100%)}
+.cine .act canvas{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   -webkit-mask-image:linear-gradient(90deg,#0000,#000 16%,#000 90%,#0000);mask-image:linear-gradient(90deg,#0000,#000 16%,#000 90%,#0000)}
-.cine .act canvas{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cine .still{display:none}
 .cine .act .app{position:absolute;left:0;top:0;width:100%;max-width:none;margin:0;transform-origin:0 0;opacity:0;will-change:transform,opacity}
 .cine .stage .wrap{position:relative;z-index:1;height:100%;display:flex;align-items:center;pointer-events:none}
 .cine .say{width:31%;max-width:340px;padding-top:0;pointer-events:auto;text-shadow:0 0 18px #000}
 
 @media (max-width:860px){
-  .cine .view{top:56px;bottom:auto;right:0;width:100%;height:min(88vw,calc(100svh - 346px));-webkit-mask-image:linear-gradient(#000 88%,#0000);mask-image:linear-gradient(#000 88%,#0000)}
+  .cine .view{top:56px;bottom:auto;right:0;width:100%;height:min(88vw,calc(100svh - 346px));overflow:hidden}
+  .cine .act canvas{-webkit-mask-image:linear-gradient(#000 88%,#0000);mask-image:linear-gradient(#000 88%,#0000)}
   .cine .stage .wrap{align-items:flex-start;padding-top:calc(56px + min(88vw,100svh - 346px) + 14px)}
   .cine .say{width:100%;max-width:34em}
   .cine .say p{margin-top:8px}

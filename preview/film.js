@@ -10,7 +10,7 @@
   // An object whose frames are not ready yet: one still, and the point the view moves in on.
   const focus = { cam: [.37, .42], balls: [.5, .62], film: [.67, .45] };
   const PLAY = .74, SWAP = .80, LAND = .90;
-  const small = matchMedia('(max-width: 860px)').matches;
+  const narrow = matchMedia('(max-width: 860px)'), small = narrow.matches;
   const dir = small ? 's' : 'l';
   const clamp = x => Math.min(1, Math.max(0, x));
   const ease = x => x * x * x * (x * (6 * x - 15) + 10);
@@ -18,7 +18,7 @@
   const acts = [...document.querySelectorAll('.act')].map(el => {
     const n = +el.dataset.n, canvas = el.querySelector('canvas');
     return { el, n, key: el.dataset.seq, still: 'still' in el.dataset, view: el.querySelector('.view'), canvas, ctx: canvas.getContext('2d', { alpha: false }),
-      app: el.querySelector('.app'), frames: new Array(n), ready: new Uint8Array(n), pos: -1, drawn: '', started: false };
+      app: el.querySelector('.app'), say: el.querySelector('.say'), frames: new Array(n), ready: new Uint8Array(n), pos: -1, drawn: '', started: false };
   });
 
   const load = (a, i) => new Promise(done => {
@@ -83,8 +83,10 @@
     const w = a.view.clientWidth, h = a.view.clientHeight, fw = Math.max(w, h * 4 / 3), fh = fw * 3 / 4;
     const [[px, py], [qx, qy], k] = meet[a.key];
     const t = ease(clamp((a.pos - SWAP + .02) / (LAND - SWAP)));
-    const s1 = Math.min(w * (small ? .94 : .9), h * 1.5) / 1280, s0 = a.still ? s1 * .94 : k * fw / 1280, s = s0 * Math.pow(s1 / s0, t);
-    const x1 = (w - 1280 * s) / 2 + (small ? 0 : w * .03), y1 = (h - 800 * s) / 2 + (small ? 0 : 20);
+    // beside the text on wide screens, above it on small ones
+    const left = narrow.matches ? w * .03 : a.say.getBoundingClientRect().right - a.view.getBoundingClientRect().left + 48, room = w - left - (narrow.matches ? w * .03 : 32);
+    const s1 = Math.min(room, h * 1.3) / 1280, s0 = a.still ? s1 * .94 : k * fw / 1280, s = s0 * Math.pow(s1 / s0, t);
+    const x1 = left + (room - 1280 * s) / 2, y1 = (h - 800 * s) / 2 + (narrow.matches ? 0 : 28);
     const x0 = a.still ? x1 : (w - fw) / 2 + qx * fw - px * s, y0 = a.still ? y1 : (h - fh) / 2 + qy * fh - py * s;
     a.app.style.transform = `translate(${(x0 + (x1 - x0) * t).toFixed(1)}px,${(y0 + (y1 - y0) * t).toFixed(1)}px) scale(${(1280 * s / w).toFixed(4)})`;
     const o = clamp((a.pos - PLAY) / (SWAP - PLAY));
