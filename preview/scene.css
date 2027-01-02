@@ -1,0 +1,76 @@
+/* Scroll scene: one laptop built from CSS 3D planes. Without .m3d it is a plain list of pictures and text. */
+.scene{position:relative;background:#0b0d10;color:#f4f4f5}
+.scene a{color:#ff6577}
+.pin{display:none}
+.steps{padding-top:56px;padding-bottom:72px}
+.step+.step{margin-top:72px}
+.step img{width:100%;border-radius:10px;margin-bottom:22px}
+.step p{margin-top:10px;max-width:34em}
+.step .small{color:#a6a6ae}
+.step .acts{margin-top:12px}
+
+.m3d .scene{view-timeline:--s block}
+.m3d .pin{display:block;position:sticky;top:0;height:100svh;overflow:clip;pointer-events:none;--w:min(50vw,760px,76svh);perspective:calc(var(--w)*2.6);perspective-origin:50% 42%}
+.m3d .steps{position:relative;z-index:1;margin-top:-100svh;padding-top:0;padding-bottom:0}
+.m3d .step{height:140svh;margin:0;padding-top:40svh}
+.m3d .step>div{position:sticky;top:34svh;width:31%}
+.m3d .step img{display:none}
+.dev,.dev *{position:absolute;transform-style:preserve-3d}
+.dev{left:calc(50% + min(17vw,250px));top:64%}
+.dev i{left:calc(var(--w)*-.5);top:calc(var(--w)*-.34);width:var(--w);height:calc(var(--w)*.68);border-radius:calc(var(--w)*.022);background:#4a4e55}
+.dev .b1{transform:rotateX(90deg);background:linear-gradient(#5d6169,#43474e)}
+.dev .b2{transform:rotateX(90deg) translateZ(calc(var(--w)*-.006));background:#8b9099}
+.dev .b3{transform:rotateX(90deg) translateZ(calc(var(--w)*-.012));background:#656a72}
+.dev .b4{transform:rotateX(90deg) translateZ(calc(var(--w)*-.018));background:#3a3d43}
+.dev .keys{left:8%;top:9%;width:84%;height:46%;border-radius:1.5%;background:repeating-linear-gradient(90deg,#0000 0 6.1%,#3b3e44 6.1% 6.7%),repeating-linear-gradient(#17181b 0 17.5%,#3b3e44 17.5% 20%)}
+.dev .power{right:8%;top:9%;width:5.4%;height:8%;border-radius:12%;background:#c01033}
+.dev .pad{left:32%;top:62%;width:36%;height:31%;border-radius:2%;background:#53575e;border:1px solid #363a40}
+.dev .glow{left:calc(var(--w)*-1);top:calc(var(--w)*-.7);width:calc(var(--w)*2);height:calc(var(--w)*1.4);background:radial-gradient(closest-side,#262b33,#0b0d1000);border-radius:0;transform:rotateX(90deg) translateZ(calc(var(--w)*-.03))}
+.lid{left:0;top:0;transform:translateZ(calc(var(--w)*-.34))}
+.hinge{left:0;top:0;transform-origin:0 0;transform:rotateX(14deg)}
+.dev .hinge i{top:calc(var(--w)*-.686)}
+.dev .l1{transform:translateZ(calc(var(--w)*-.012));background:linear-gradient(160deg,#8b9099,#565a62 55%,#454950)}
+.dev .l2{transform:translateZ(calc(var(--w)*-.006));background:#a0a5ae}
+.dev .l3{background:#050607;box-shadow:inset 0 0 0 calc(var(--w)*.0035) #6a6f78}
+.dev .l3 img{left:2%;top:3%;width:96%;height:calc(var(--w)*.6);max-width:none;border-radius:calc(var(--w)*.008)}
+
+.m3d .dev{animation:turn linear both}
+.m3d .hinge{animation:lid linear both}
+.m3d .s1{animation:s1 linear both}
+.m3d .s2{animation:s2 linear both}
+.m3d .s3{animation:s3 linear both}
+.m3d .dev,.m3d .hinge,.m3d .s1,.m3d .s2,.m3d .s3{animation-timeline:--s;animation-range:cover 0% cover 100%}
+/* Browsers without scroll timelines: a few lines of script set --p from 0 to 1. */
+.poll .dev,.poll .hinge,.poll .s1,.poll .s2,.poll .s3{animation-duration:100s;animation-play-state:paused;animation-delay:calc(var(--p,0)*-99.99s)}
+
+@keyframes lid{
+ 0%,5%{transform:rotateX(-89deg);animation-timing-function:ease-in-out}
+ 19%,31%{transform:rotateX(14deg);animation-timing-function:ease-in-out}
+ 38%,40%{transform:rotateX(-89deg);animation-timing-function:ease-in-out}
+ 47%,58%{transform:rotateX(14deg);animation-timing-function:ease-in-out}
+ 65%,67%{transform:rotateX(-89deg);animation-timing-function:ease-in-out}
+ 74%,100%{transform:rotateX(14deg)}
+}
+@keyframes turn{
+ 0%{transform:translateY(-16svh) rotateX(-34deg) rotateY(-38deg);animation-timing-function:ease-out}
+ 19%{transform:translateY(0) rotateX(-9deg) rotateY(-20deg)}
+ 31%{transform:translateY(0) rotateX(-9deg) rotateY(-13deg);animation-timing-function:ease-in-out}
+ 39%{transform:translateY(-4svh) rotateX(-36deg) rotateY(6deg);animation-timing-function:ease-in-out}
+ 47%{transform:translateY(0) rotateX(-9deg) rotateY(-5deg)}
+ 58%{transform:translateY(0) rotateX(-9deg) rotateY(-14deg);animation-timing-function:ease-in-out}
+ 66%{transform:translateY(-4svh) rotateX(-36deg) rotateY(-32deg);animation-timing-function:ease-in-out}
+ 74%{transform:translateY(0) rotateX(-9deg) rotateY(-20deg)}
+ 100%{transform:translateY(0) rotateX(-9deg) rotateY(-10deg)}
+}
+@keyframes s1{0%,38.9%{opacity:1}39.1%,100%{opacity:0}}
+@keyframes s2{0%,38.9%{opacity:0}39.1%,65.9%{opacity:1}66.1%,100%{opacity:0}}
+@keyframes s3{0%,65.9%{opacity:0}66.1%,100%{opacity:1}}
+
+@media (max-width:860px){
+ .m3d .pin{z-index:2;top:56px;height:48svh;background:#0b0d10;--w:min(74vw,58svh);perspective-origin:50% 40%}
+ .m3d .pin::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:44px;background:linear-gradient(#0b0d1000,#0b0d10)}
+ .m3d .steps{z-index:auto;margin-top:-48svh}
+ .m3d .step{padding-top:calc(53svh + 64px)}
+ .m3d .step>div{width:100%;top:calc(48svh + 64px)}
+ .dev{left:50%;top:70%}
+}
