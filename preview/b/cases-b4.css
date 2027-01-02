@@ -74,7 +74,7 @@ footer{background:var(--k);color:#fff;margin-top:96px;padding:56px 0 48px}
   .intro dl div{grid-template-columns:92px minmax(0,1fr)}
   .case{padding:44px 0 48px}.case.first{padding-top:36px}
   .case+.case:not(.first) .w::before{margin-bottom:44px}
-  .case header{grid-template-columns:minmax(0,1fr)}.c{padding:0 0 6px;color:var(--ot)}.r{grid-column:1}.r a:first-of-type{margin-left:0;display:inline-block}
+  .case header{grid-template-columns:minmax(0,1fr)}.c{padding:0 0 6px;color:var(--ot)}.r{grid-column:1}.r span{display:block;margin-top:4px}.r a{margin:0 16px 0 0}
   .body{grid-template-columns:minmax(0,1fr);gap:18px;margin:22px 0 26px}
   .move{grid-template-columns:minmax(0,1fr)}.move dl{border-left:0;border-top:1px solid var(--l);grid-template-columns:repeat(3,minmax(0,1fr))}
   .move dl div{display:block;padding:14px 8px 14px 14px;border-top:0;border-left:1px solid var(--l)}.move dl div:first-child{border-left:0}
