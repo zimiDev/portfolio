@@ -22,7 +22,7 @@ main>section,footer{padding:0 var(--p);max-width:1216px}
 .lead{padding-top:72px!important;padding-bottom:64px!important}
 .lead p{font-size:clamp(28px,3.1vw,42px);line-height:1.16;letter-spacing:-.032em;font-weight:500;max-width:19.5em}.lead span{color:var(--g)}
 h2{font-size:19px;line-height:1.35;letter-spacing:-.012em;font-weight:600}
-.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}
+h2 span{display:block;font-size:15px;color:var(--o);font-weight:500;letter-spacing:0}.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}
 #kingdom{border-top:1px solid var(--l);padding-top:28px;padding-bottom:72px;max-width:none}
 #kingdom>*{max-width:640px}
 .tx p{color:#c6c6ca;margin-top:8px;max-width:34em}
@@ -38,7 +38,7 @@ table{width:100%;border-collapse:collapse}
 th,td{text-align:left;vertical-align:top;font-weight:400;padding:11px 24px 11px 0;border-top:1px solid var(--l)}
 thead th{color:var(--g);font-size:13.5px;padding:6px 0;border-top:0}
 tbody th{font-weight:500;width:21%;white-space:nowrap}
-tbody td{color:#c6c6ca}#projects td:nth-child(3){width:25%;color:var(--g)}#projects td:last-child{width:118px;padding-right:0;white-space:nowrap}td a+a{margin-left:14px}
+tbody td{color:#c6c6ca}#projects td:nth-child(3){width:25%;color:var(--g)}#projects td:last-child{width:118px;padding-right:0;white-space:nowrap}#projects td a+a{margin-left:14px}
 #projects tbody tr:hover{background:var(--b2)}
 .cv th{width:25%}.cv td:last-child{width:18%;color:var(--g);padding-right:0}
 
