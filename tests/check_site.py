@@ -1,4 +1,5 @@
 """Check static portfolio references and accessible navigation; no external URL requests."""
+from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
@@ -7,6 +8,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+ORIGIN = "https://zimi.uz/"
 
 class Document(HTMLParser):
     def __init__(self):
@@ -47,11 +49,22 @@ def verify(root=ROOT):
             or "ZimiDev" not in person["alternateName"] or person["url"]!="https://zimi.uz/"
             or person["jobTitle"]!="Software and AI Engineer"):
             failures.append("Invalid professional identity structured data")
+        for image in person.get("image",[]):
+            if not image.startswith(ORIGIN) or not (root/image[len(ORIGIN):]).is_file():
+                failures.append("Missing structured data image: "+image)
+        if datetime.fromisoformat(profile["dateModified"]).tzinfo is None:
+            failures.append("dateModified needs a time zone")
     except (AttributeError,KeyError,TypeError,ValueError,StopIteration):
         failures.append("Missing or malformed professional identity structured data")
     for cls in ("github-metrics","leet-main","stats-meta","linkedin-metrics"):
         if f'<div class="{cls}" data-nosnippet>' not in html:
             failures.append("Missing search snippet control: "+cls)
+    for loc in re.findall(r"<loc>(.*?)</loc>",(root/"sitemap.xml").read_text()):
+        page=root/loc[len(ORIGIN):]/"index.html"
+        if not loc.startswith(ORIGIN) or not page.is_file():
+            failures.append("Sitemap address without a page: "+loc)
+        elif f'<link rel="canonical" href="{loc}">' not in page.read_text():
+            failures.append("Canonical does not match the sitemap: "+loc)
     data=json.loads((root/"data/leetcode.json").read_text())
     keys=("solvedProblem","easySolved","mediumSolved","hardSolved")
     if not all(type(data.get(k)) is int and data[k]>=0 for k in keys):
